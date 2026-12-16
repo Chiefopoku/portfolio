@@ -2242,3 +2242,17 @@ footer.site-footer {
   .footer-bottom { max-width: 1180px; padding-left: 2rem; padding-right: 2rem; }
 }
 #news .news-list li:last-child { padding-bottom: 0; }
+
+/* CV & Résumé: second button on the light card */
+#cv .cv-actions { gap: 0.7rem; }
+#cv .btn-outline {
+  color: var(--primary);
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  box-shadow: none;
+}
+#cv .btn-outline:hover {
+  color: #fff;
+  background: var(--grad);
+  border-color: transparent;
+}

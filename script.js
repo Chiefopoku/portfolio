@@ -92,11 +92,18 @@ themeToggle.addEventListener("click", () => {
 // ==========================
 // Parallax Hero Image Effect
 // ==========================
-window.addEventListener("scroll", () => {
-  const hero = document.querySelector("#hero");
-  let scrollY = window.scrollY;
-  hero.style.backgroundPositionY = `${scrollY * 0.5}px`;
-});
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      const hero = document.querySelector("#hero");
+      if (hero) hero.style.backgroundPositionY = `${window.scrollY * 0.5}px`;
+    },
+    { passive: true }
+  );
+}
 
 // ==========================
 // Typing Animation
@@ -129,7 +136,7 @@ function type() {
   }
   setTimeout(type, typingSpeed);
 }
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (prefersReducedMotion) {
   typingText.textContent = phrases[0];
 } else {
   type();
@@ -181,6 +188,10 @@ function animateCounter(element) {
   const duration = Number(element.dataset.duration) || 1500;
   const suffix = element.dataset.suffix || "";
   const prefix = element.dataset.prefix || "";
+  if (prefersReducedMotion) {
+    element.textContent = `${prefix}${target.toLocaleString()}${suffix}`;
+    return;
+  }
   const startTime = performance.now();
 
   const step = (currentTime) => {
@@ -212,9 +223,9 @@ function handleParallax() {
   });
 }
 
-if (parallaxCards.length) {
+if (parallaxCards.length && !prefersReducedMotion) {
   handleParallax();
-  window.addEventListener("scroll", handleParallax);
+  window.addEventListener("scroll", handleParallax, { passive: true });
 }
 
 // ==========================
@@ -365,8 +376,13 @@ if (copyEmailBtn) {
     textArea.focus();
     textArea.select();
     try {
-      document.execCommand("copy");
-      updateContactStatus("Email copied. Paste it where you need it.");
+      // execCommand returns false when the browser refuses to copy
+      const copied = document.execCommand("copy");
+      updateContactStatus(
+        copied
+          ? "Email copied. Paste it where you need it."
+          : "Copy failed. Try the email button instead."
+      );
     } catch (error) {
       console.warn("Legacy copy failed", error);
       updateContactStatus("Copy failed. Try the email button instead.");

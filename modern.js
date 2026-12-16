@@ -740,3 +740,16 @@
   const trigger = document.getElementById("contactTrigger");
   if (btn && trigger) btn.addEventListener("click", () => trigger.click());
 })();
+
+// ---------- Filter state for assistive technology (Dec 2026) ----------
+// The Experience and Gallery filters toggle .active visually; this keeps
+// aria-pressed in step so screen readers announce which filter is on.
+(() => {
+  document.querySelectorAll(".gallery-filters").forEach((group) => {
+    const chips = Array.from(group.querySelectorAll(".chip"));
+    const sync = () =>
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.classList.contains("active"))));
+    chips.forEach((c) => c.addEventListener("click", () => requestAnimationFrame(sync)));
+    sync();
+  });
+})();

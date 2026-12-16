@@ -15,22 +15,22 @@
       content="Research on microbial adhesion to surfaces, antimicrobial resistance and water, from a registered nurse turned laboratory scientist."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://chiefopoku.github.io/portfolio/" />
-    <meta property="og:image" content="https://chiefopoku.github.io/portfolio/assets/og_preview.jpg" />
+    <meta property="og:url" content="https://eopokuadjei.com/" />
+    <meta property="og:image" content="https://eopokuadjei.com/assets/og_preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Emmanuel Opoku-Adjei, MS Nanoscience at UNC Greensboro and registered nurse, researching microbial adhesion, antimicrobial resistance and water" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="author" content="Emmanuel Opoku-Adjei" />
-    <link rel="canonical" href="https://chiefopoku.github.io/portfolio/" />
+    <link rel="canonical" href="https://eopokuadjei.com/" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Emmanuel Opoku-Adjei",
-  "url": "https://chiefopoku.github.io/portfolio/",
-  "image": "https://chiefopoku.github.io/portfolio/assets/portrait_960.jpg",
+  "url": "https://eopokuadjei.com/",
+  "image": "https://eopokuadjei.com/assets/portrait_960.jpg",
   "jobTitle": "Graduate Research Assistant",
   "affiliation": {
     "@type": "CollegeOrUniversity",
@@ -80,8 +80,8 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./styles.css?v=4" />
-    <link rel="stylesheet" href="./modern.css?v=21" />
+    <link rel="stylesheet" href="./styles.css?v=5" />
+    <link rel="stylesheet" href="./modern.css?v=23" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -141,7 +141,7 @@
           <a class="nav-link" href="#honors">Honors</a>
           <a class="nav-link" href="#journey">Experience</a>
           <a class="nav-link" href="#gallery">Gallery</a>
-          <a class="nav-link" href="#cv">CV</a>
+          <a class="nav-link" href="#cv">CV &amp; Résumé</a>
           <a class="nav-link nav-cta" href="#contact">Contact</a>
         </nav>
       </div>
@@ -157,7 +157,7 @@
       <div class="hero-content hero-split">
         <div class="hero-copy">
         <h2 id="hero-title">Hello, I'm <span>Emmanuel Opoku-Adjei</span></h2>
-        <h3 id="typing-text" aria-hidden="true"></h3>
+        <p id="typing-text" class="typing-line" aria-hidden="true"></p>
         <p class="sr-only">
           Registered nurse. Laboratory scientist. Measuring how microbes hold
           on to surfaces. Antimicrobial resistance, surfaces and water.
@@ -441,10 +441,10 @@
         <h2>Experience</h2>
         <p class="visuals-intro">From the ward to the laboratory.</p>
         <div class="gallery-filters xp-filters" role="group" aria-label="Filter experience">
-          <button class="chip active" data-xp="all" type="button">All</button>
-          <button class="chip" data-xp="research" type="button">Research</button>
-          <button class="chip" data-xp="clinical" type="button">Clinical</button>
-          <button class="chip" data-xp="education" type="button">Education</button>
+          <button class="chip active" data-xp="all" type="button" aria-pressed="true">All</button>
+          <button class="chip" data-xp="research" type="button" aria-pressed="false">Research</button>
+          <button class="chip" data-xp="clinical" type="button" aria-pressed="false">Clinical</button>
+          <button class="chip" data-xp="education" type="button" aria-pressed="false">Education</button>
         </div>
         <ol class="xp">
           <li class="xp-item" data-cat="research">
@@ -545,11 +545,11 @@
       <section id="gallery" class="fade-in">
         <h2>Gallery</h2>
         <div class="gallery-filters" role="group" aria-label="Filter photos">
-          <button class="chip active" data-filter="all" type="button">All</button>
-          <button class="chip" data-filter="lab" type="button">Lab</button>
-          <button class="chip" data-filter="clinical" type="button">Clinical</button>
-          <button class="chip" data-filter="milestones" type="button">Milestones</button>
-          <button class="chip" data-filter="life" type="button">Life</button>
+          <button class="chip active" data-filter="all" type="button" aria-pressed="true">All</button>
+          <button class="chip" data-filter="lab" type="button" aria-pressed="false">Lab</button>
+          <button class="chip" data-filter="clinical" type="button" aria-pressed="false">Clinical</button>
+          <button class="chip" data-filter="milestones" type="button" aria-pressed="false">Milestones</button>
+          <button class="chip" data-filter="life" type="button" aria-pressed="false">Life</button>
         </div>
         <div class="gallery-grid">
           <button class="gallery-item" style="--fy: 35%" data-cat="lab" data-full="./assets/gallery/g01.jpg" data-caption="In the lab at JSNN" type="button" aria-label="Open photo: In the lab at JSNN">
@@ -595,16 +595,6 @@
           <button class="gallery-item" style="--fy: 40%" data-cat="life" data-full="./assets/gallery/g09.jpg" data-caption="A snowy day in Greensboro" type="button" aria-label="Open photo: A snowy day in Greensboro">
             <img src="./assets/gallery/g09_t.jpg" width="401" height="520" alt="A snowy day in Greensboro" loading="lazy" />
             <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">A snowy day in Greensboro</span></span>
-            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
-          </button>
-          <button class="gallery-item" style="--fy: 40%" data-cat="life" data-full="./assets/gallery/g10.jpg" data-caption="Autumn portrait, November 2026" type="button" aria-label="Open photo: Autumn portrait, November 2026">
-            <img src="./assets/gallery/g10_t.jpg" width="442" height="520" alt="Autumn portrait, November 2026" loading="lazy" />
-            <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">Autumn portrait, November 2026</span></span>
-            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
-          </button>
-          <button class="gallery-item" style="--fy: 25%" data-cat="life" data-full="./assets/gallery/g11.jpg" data-caption="Autumn, November 2026" type="button" aria-label="Open photo: Autumn, November 2026">
-            <img src="./assets/gallery/g11_t.jpg" width="355" height="520" alt="Autumn, November 2026" loading="lazy" />
-            <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">Autumn, November 2026</span></span>
             <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
         </div>
@@ -655,11 +645,13 @@
       </section>
 
       <section id="cv" class="fade-in">
-        <h2>Curriculum Vitae</h2>
+        <h2>CV &amp; Résumé</h2>
         <div class="cv-card">
           <p>
-            Full education, research, publications, presentations and
-            certifications.
+            The academic CV covers education, research, publications,
+            presentations and certifications. The résumé is a two-page summary
+            for laboratory and industry roles. Résumés tailored to a specific
+            role are available on request.
           </p>
           <div class="cv-actions">
             <a
@@ -667,7 +659,14 @@
               class="btn"
               href="./assets/Emmanuel_Opoku-Adjei_CV.pdf"
               download
-              >Download CV (PDF)</a
+              >Academic CV (PDF)</a
+            >
+            <a
+              id="resumeDownload"
+              class="btn btn-outline"
+              href="./assets/Emmanuel_Opoku-Adjei_Resume.pdf"
+              download
+              >Résumé (PDF)</a
             >
           </div>
         </div>
@@ -792,6 +791,24 @@
           </div>
           <div class="project-card">
             <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            <span class="project-url">repportfolio.vercel.app</span>
+            <h3>
+              <a
+                href="https://repportfolio.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Public Health Portfolio</a
+              >
+            </h3>
+            <p>
+              A portfolio site for Michael Ago Tetteh, RN and MPH candidate at
+              Liberty University, with an interactive hero, filterable
+              experience timeline and accessible contact panel.
+            </p>
+            <ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="project-card">
+            <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
             <span class="project-url">healthyou-front-end.vercel.app</span>
             <h3>
               <a
@@ -884,7 +901,8 @@
         <div class="footer-col footer-actions">
           <h2 class="footer-heading">Get in touch</h2>
           <button id="footerEmail" class="footer-btn footer-btn-primary" type="button">Email me</button>
-          <a class="footer-btn" href="./assets/Emmanuel_Opoku-Adjei_CV.pdf" download>Download CV</a>
+          <a class="footer-btn" href="./assets/Emmanuel_Opoku-Adjei_CV.pdf" download>Academic CV</a>
+          <a class="footer-btn" href="./assets/Emmanuel_Opoku-Adjei_Resume.pdf" download>Résumé</a>
           <p class="footer-place"><i class="fas fa-location-dot" aria-hidden="true"></i>Greensboro, North Carolina</p>
         </div>
       </div>
@@ -906,7 +924,7 @@
       </figure>
       <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
     </div>
-    <script src="./script.js?v=4"></script>
-    <script src="./modern.js?v=9"></script>
+    <script src="./script.js?v=5"></script>
+    <script src="./modern.js?v=10"></script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 # Emmanuel Opoku-Adjei | Research Portfolio
 
-**Live site:** https://chiefopoku.github.io/portfolio/
+**Live site:** https://eopokuadjei.com
 
 ![Portfolio preview](assets/og_preview.jpg)
 
@@ -38,7 +38,7 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 
 - HTML, CSS and vanilla JavaScript, with no frameworks and no build step.
 - [Font Awesome](https://fontawesome.com/) for icons.
-- Hosted on GitHub Pages.
+- Hosted on GitHub Pages at the custom domain eopokuadjei.com, with DNS on Cloudflare (DNS only, not proxied, so GitHub can issue the HTTPS certificate).
 
 ## Project structure
 
@@ -48,7 +48,10 @@ styles.css        base styles and light/dark themes
 script.js         theme toggle, typing effect, navigation, scroll spy
 modern.css        modern layer: hero, cards, timeline, gallery
 modern.js         microbe canvas, tilt cards, timeline, gallery lightbox
+404.html          custom not-found page (root-relative paths)
 sitemap.xml
+robots.txt        points search engines to the sitemap
+CNAME             custom domain, managed by GitHub Pages settings
 assets/
   Emmanuel_Opoku-Adjei_CV.pdf
   portrait_480.jpg, Emmanuel_lab_JSNN.jpg, JSNN_retreat_talk_2026.jpg
