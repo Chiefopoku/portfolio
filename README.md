@@ -16,11 +16,12 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 | News | Recent milestones |
 | Interests | Research interests: microbial adhesion, AMR, water, environment |
 | Research | Current projects in brief |
+| Technical Competencies | Instrumentation, laboratory, data and clinical skills |
 | Publications | Papers, with links to Google Scholar, ResearchGate and ORCID |
 | Honors & Talks | Invited talks and awards |
 | Experience | Interactive timeline, filterable by research, clinical and education |
 | Gallery | Lab and conference photos with a lightbox |
-| CV | Downloadable PDF |
+| CV & Résumé | Academic CV and a two-page industry résumé (PDF) |
 | Contact | Email, LinkedIn, ORCID, Google Scholar, ResearchGate, GitHub |
 
 ## Features
