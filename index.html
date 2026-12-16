@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://chiefopoku.github.io/portfolio/assets/og_preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Emmanuel Opoku-Adjei in the lab at JSNN, UNC Greensboro" />
+    <meta property="og:image:alt" content="Emmanuel Opoku-Adjei, MS Nanoscience at UNC Greensboro and registered nurse, researching microbial adhesion, antimicrobial resistance and water" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="author" content="Emmanuel Opoku-Adjei" />
     <link rel="canonical" href="https://chiefopoku.github.io/portfolio/" />
@@ -30,7 +30,7 @@
   "@type": "Person",
   "name": "Emmanuel Opoku-Adjei",
   "url": "https://chiefopoku.github.io/portfolio/",
-  "image": "https://chiefopoku.github.io/portfolio/assets/Emmanuel_lab_JSNN.jpg",
+  "image": "https://chiefopoku.github.io/portfolio/assets/portrait_960.jpg",
   "jobTitle": "Graduate Research Assistant",
   "affiliation": {
     "@type": "CollegeOrUniversity",
@@ -40,7 +40,22 @@
     "Microbial adhesion",
     "Antimicrobial resistance",
     "Water quality",
-    "Environmental microbiology"
+    "Environmental microbiology",
+    "Metal co-selection of antimicrobial resistance",
+    "Dynamic light scattering and zeta potential",
+    "Assay development"
+  ],
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "license",
+      "name": "Registered General Nurse, Nursing and Midwifery Council of Ghana"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "NCLEX-RN, passed November 2026"
+    }
   ],
   "sameAs": [
     "https://orcid.org/0009-0008-2895-8719",
@@ -51,22 +66,48 @@
   ]
 }
     </script>
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./modern.css?v=10" />
+    <script>
+      // Runs before first paint: flags JS for the reveal styles and applies
+      // the saved theme, or the device setting if none is saved, with no flash.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            d.dataset.theme = "dark";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=4" />
+    <link rel="stylesheet" href="./modern.css?v=21" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Icons load without blocking the first paint -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+      />
+    </noscript>
   </head>
   <body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
     <div id="scrollProgress" aria-hidden="true"></div>
     <header class="glass">
       <div class="container header-content">
@@ -108,16 +149,19 @@
 
     <section id="hero" aria-labelledby="hero-title">
       <canvas id="microbeCanvas" aria-hidden="true"></canvas>
+      <p class="hero-hint" id="heroHint" aria-hidden="true">
+        <span class="hint-dot"></span>
+        <span class="hint-text">Move your cursor through the field: cells swim in, stick and glow. Click to condition the surface.</span>
+      </p>
       <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <img
-          src="./assets/portrait_480.jpg"
-          alt="Portrait of Emmanuel Opoku-Adjei"
-          class="hero-img"
-          loading="eager"
-        />
+      <div class="hero-content hero-split">
+        <div class="hero-copy">
         <h2 id="hero-title">Hello, I'm <span>Emmanuel Opoku-Adjei</span></h2>
-        <h3 id="typing-text" aria-live="polite"></h3>
+        <h3 id="typing-text" aria-hidden="true"></h3>
+        <p class="sr-only">
+          Registered nurse. Laboratory scientist. Measuring how microbes hold
+          on to surfaces. Antimicrobial resistance, surfaces and water.
+        </p>
         <p>
           A registered nurse turned laboratory scientist, studying how microbes
           attach to surfaces and what that means for infection, resistance and
@@ -130,35 +174,65 @@
           </li>
           <li>
             <span class="badge-number" data-count="2">2</span>
-            Papers: one published, one submitted
+            Peer-reviewed publications
           </li>
           <li>
             <span class="badge-number" data-count="4" data-suffix=".00">4.00</span>
             MS GPA, UNC Greensboro
           </li>
         </ul>
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Seeking PhD positions for Fall 2027 and laboratory roles from June 2027
+        </p>
         <div class="hero-cta">
           <a href="#research" class="btn">See My Research</a>
           <a href="#contact" class="btn btn-outline">Get in Touch</a>
         </div>
-        <p class="hero-hint">
-          Move your cursor over the cells: like microbes on a surface, they
-          stick. Click to add more.
-        </p>
+        </div>
+        <figure class="hero-portrait">
+          <span class="about-blob" aria-hidden="true"></span>
+          <span class="about-blob about-blob-2" aria-hidden="true"></span>
+          <div class="about-frame">
+            <img
+              src="./assets/portrait_hero_440.jpg"
+              srcset="./assets/portrait_hero_440.jpg 440w, ./assets/portrait_hero_800.jpg 800w"
+              sizes="(max-width: 900px) 220px, 360px"
+              width="440"
+              height="550"
+              alt="Portrait of Emmanuel Opoku-Adjei"
+              fetchpriority="high"
+            />
+          </div>
+        </figure>
       </div>
       <a href="#about" class="scroll-cue" aria-label="Scroll to About"></a>
     </section>
 
-    <main id="mainContent">
+    <main id="mainContent" tabindex="-1">
       <section id="about" class="fade-in">
         <h2>About Me</h2>
         <div class="about-layout">
           <figure class="about-photo">
-            <img
-              src="./assets/Emmanuel_lab_JSNN.jpg"
-              alt="Emmanuel Opoku-Adjei in a lab coat and safety glasses at the Joint School of Nanoscience and Nanoengineering"
-              loading="lazy"
-            />
+            <span class="about-blob" aria-hidden="true"></span>
+            <span class="about-blob about-blob-2" aria-hidden="true"></span>
+            <div class="about-frame">
+              <img
+                src="./assets/Emmanuel_lab_JSNN.jpg"
+                width="691"
+                height="900"
+                alt="Emmanuel Opoku-Adjei in a lab coat and safety glasses at the Joint School of Nanoscience and Nanoengineering"
+                loading="lazy"
+              />
+            </div>
+            <span class="about-chip about-chip-lab">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+              MS Nanoscience &middot; UNC Greensboro
+            </span>
+            <span class="about-chip about-chip-rn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/></svg>
+              Registered nurse &middot; NCLEX-RN 2026
+            </span>
             <figcaption>In the lab at JSNN, UNC Greensboro</figcaption>
           </figure>
         <div class="about-card">
@@ -168,9 +242,10 @@
             easier for microbes to colonise, took me from the ward to the lab.
           </p>
           <p>
-            I am completing an M.S. in Nanoscience at UNC Greensboro (May 2027),
-            and next I want to study antimicrobial resistance in water,
-            including how metals in mining-affected water may help it persist.
+            I am completing an M.S. in Nanoscience at UNC Greensboro (Spring
+            2027), and next I want to study antimicrobial resistance in water,
+            including how metals in wastewater and mining-affected water may
+            help it persist.
           </p>
         </div>
         </div>
@@ -181,7 +256,10 @@
       <section id="news" class="fade-in">
         <h2>News</h2>
         <ul class="news-list">
-          <li><span class="news-date">Oct 2026</span> <span class="news-text">Methods paper on the Beads Adhesion Precipitation (BAP) assay submitted to <em>Current Protocols</em> (second author).</span></li>
+          <li><span class="news-date">Dec 2026</span> <span class="news-text">Completed CITI Program Research Security training.</span></li>
+          <li><span class="news-date">Nov 2026</span> <span class="news-text">Passed the NCLEX-RN. US Registered Nurse licensure in process with the Arizona State Board of Nursing.</span></li>
+          <li><span class="news-date">Oct 2026</span> <span class="news-text">Co-authored study on the clinical rotation experiences of newly qualified nurses in Ghana published in <em>BMC Nursing</em>.</span></li>
+          <li><span class="news-date">Oct 2026</span> <span class="news-text">Methods paper on the Beads Adhesion Precipitation (BAP) assay submitted to <em>Current Protocols</em> (second author). Joined a bacterial cellulose and carbon nanotube composite collaboration.</span></li>
           <li><span class="news-date">Feb 2026</span> <span class="news-text">Invited talk at the JSNN Graduate Research Retreat as the department&rsquo;s MS-level speaker.</span></li>
           <li><span class="news-date">2025</span> <span class="news-text">Co-authored paper published in <em>Geriatric Nursing</em>.</span></li>
           <li><span class="news-date">Aug 2025</span> <span class="news-text">Began the M.S. in Nanoscience at the Joint School of Nanoscience and Nanoengineering, UNC Greensboro.</span></li>
@@ -220,26 +298,42 @@
 
       <section id="research" class="fade-in">
         <h2>Current Research</h2>
-        <div class="skills-grid">
+        <div class="skills-grid research-grid">
           <div class="card">
+            <span class="research-tag">Thesis question</span>
             <h3><i class="fas fa-layer-group"></i> Conditioned surfaces</h3>
             <p>
-              Does material secreted by <em>Candida</em> onto a surface change
-              how bacteria attach to it?
+              Does material secreted by <em>Candida</em> onto a mineral surface
+              change how bacteria attach to it, and by which route? My thesis
+              question, using a bead-based assay that separates
+              surface-mediated from solution-mediated effects.
             </p>
           </div>
           <div class="card">
+            <span class="research-tag">Thesis question</span>
             <h3><i class="fas fa-spray-can"></i> Disinfectant exposure</h3>
             <p>
               Does low-level exposure to cleaning agents change how
-              <em>Candida auris</em> attaches to surfaces?
+              <em>Candida auris</em> attaches to surfaces? Run across a clinical
+              isolate panel spanning adhesion phenotypes.
             </p>
           </div>
           <div class="card">
+            <span class="research-tag">Methods paper · submitted</span>
             <h3><i class="fas fa-flask"></i> Methods</h3>
             <p>
               Second author on a rapid adhesion assay, submitted to
               <em>Current Protocols</em>.
+            </p>
+          </div>
+          <div class="card">
+            <span class="research-tag">Collaboration</span>
+            <h3><i class="fas fa-bolt"></i> Conductive biocomposites</h3>
+            <p>
+              A collaboration on bacterial cellulose and carbon nanotube
+              composites. I designed and ran the dispersant screen that selected
+              the dispersion route, with a parallel arm on dispersant toxicity
+              to the producing organism.
             </p>
           </div>
         </div>
@@ -248,11 +342,19 @@
       <section id="publications" class="fade-in">
         <h2>Publications</h2>
         <div class="about-card pub-list">
+          <h3 class="pub-group">Peer-reviewed</h3>
           <p>
-            Karim, M. A., <strong>Opoku-Adjei, E.</strong>, Mclaughlin, L.,
-            Adegoke, S. C., &amp; LaJeunesse, D. Beads Adhesion Precipitation
-            (BAP) Assay: a simple and rapid method to quantify microbe/surface
-            adhesion. <em>Submitted to Current Protocols.</em>
+            Osei, E. A., Oti-Boadi, E., Quampah Wutoh, M., Amoah, E. O., Oware,
+            J., Afoakwa Acheampong, C., Fuafugo, E., &amp;
+            <strong>Opoku-Adjei, E.</strong> (2026). Exploring the clinical
+            rotation experiences of newly qualified nurses in Ghana: a
+            qualitative study. <em>BMC Nursing</em>.
+            <a
+              href="https://doi.org/10.1186/s12912-026-05590-z"
+              target="_blank"
+              rel="noopener noreferrer"
+              >doi:10.1186/s12912-026-05590-z</a
+            >
           </p>
           <p>
             Osei, E. A., Addasah, F., Oware, J., Ani-Amponsah, M., Acquah, A.,
@@ -267,6 +369,15 @@
               >doi:10.1016/j.gerinurse.2025.103524</a
             >
           </p>
+
+          <h3 class="pub-group">Submitted</h3>
+          <p>
+            Karim, M. A., <strong>Opoku-Adjei, E.</strong>, McLaughlin, L.,
+            Adegoke, S. C., &amp; LaJeunesse, D. Beads Adhesion Precipitation
+            (BAP) Assay: a simple and rapid method to quantify microbe/surface
+            adhesion. <em>Submitted to Current Protocols.</em>
+          </p>
+
           <p class="pub-links">
             <a
               href="https://scholar.google.com/citations?user=_1tc9A8AAAAJ"
@@ -295,11 +406,19 @@
         <h2>Honors &amp; Talks</h2>
         <div class="honors-layout">
           <figure class="talk-card card">
+            <div class="talk-media">
+              <span class="talk-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                Invited talk
+              </span>
             <img
               src="./assets/JSNN_retreat_talk_2026.jpg"
+              width="871"
+              height="702"
               alt="Emmanuel Opoku-Adjei speaking at the JSNN podium during the Graduate Research Retreat"
               loading="lazy"
             />
+            </div>
             <figcaption>
               <strong>Bridging Clinical Care &amp; Nanoscience: Research Progress</strong>
               <span>Invited talk &middot; JSNN Graduate Research Retreat &middot; 20 February 2026</span>
@@ -308,10 +427,12 @@
           </figure>
           <ul class="honors-list">
             <li><i class="fas fa-award"></i><div><strong>Valedictorian</strong><span>Overall Best Student, 2022 graduating class, Valley View University</span></div></li>
-            <li><i class="fas fa-user-nurse"></i><div><strong>Best Graduating Student in Nursing</strong><span>BSc Nursing, First Class Honours, 2022</span></div></li>
+            <li><i class="fas fa-user-nurse"></i><div><strong>Best Graduating Student in Nursing</strong><span>BSc Nursing, First Class Honours, GPA 3.77, 2022</span></div></li>
             <li><i class="fas fa-microphone"></i><div><strong>Invited MS representative speaker</strong><span>JSNN Graduate Research Retreat, 2026</span></div></li>
-            <li><i class="fas fa-certificate"></i><div><strong>Responsible Conduct of Research</strong><span>CITI Program, 2026</span></div></li>
-            <li><i class="fas fa-shield-heart"></i><div><strong>Basic Certificate in Quality and Safety</strong><span>Institute for Healthcare Improvement, 2025</span></div></li>
+            <li><i class="fas fa-certificate"></i><div><strong>Responsible Conduct of Research</strong><span>CITI Program, 2026, valid to 2029</span></div></li>
+            <li><i class="fas fa-lock"></i><div><strong>Research Security</strong><span>CITI Program, December 2026</span></div></li>
+            <li><i class="fas fa-shield-heart"></i><div><strong>Quality Improvement Leadership (ACQUIRE)</strong><span>Institute for Healthcare Improvement, 2025</span></div></li>
+            <li><i class="fas fa-stethoscope"></i><div><strong>NCLEX-RN passed</strong><span>November 2026 &middot; US RN licensure in process, Arizona State Board of Nursing</span></div></li>
           </ul>
         </div>
       </section>
@@ -335,15 +456,28 @@
               </div>
               <h3>Graduate Research Assistant</h3>
               <p class="xp-org">Joint School of Nanoscience and Nanoengineering, UNC Greensboro</p>
-              <p class="xp-desc">Studying how microbes attach to mineral surfaces in Professor Dennis LaJeunesse&rsquo;s lab. I built a quantitative adhesion assay and am second author on a methods paper submitted to <em>Current Protocols</em>.</p>
-              <ul class="xp-tags"><li>Microbial culture</li><li>Adhesion assays</li><li>Spectrophotometry</li><li>Python</li></ul>
+              <p class="xp-desc">Studying how microbes attach to mineral surfaces in Professor Dennis LaJeunesse&rsquo;s lab. I designed and built a bead-based adhesion assay that separates surface-mediated from solution-mediated effects, wrote the pre-registered analysis plan and the laboratory SOPs, and am second author on a methods paper submitted to <em>Current Protocols</em>.</p>
+              <ul class="xp-tags"><li>Assay design</li><li>Microbial culture</li><li>DLS &amp; zeta potential</li><li>Pre-registration</li><li>Python</li></ul>
+            </article>
+          </li>
+          <li class="xp-item" data-cat="research">
+            <span class="xp-dot" aria-hidden="true"><i class="fas fa-bolt"></i></span>
+            <article class="xp-card">
+              <div class="xp-head">
+                <span class="xp-date">Oct 2026 &ndash; Present</span>
+                <span class="xp-type xp-research">Research</span>
+              </div>
+              <h3>Conductive Biocomposite Collaboration</h3>
+              <p class="xp-org">Joint School of Nanoscience and Nanoengineering, UNC Greensboro</p>
+              <p class="xp-desc">Bacterial cellulose and carbon nanotube composites. I designed and ran the dispersant screen that selected the dispersion route, covering nanomaterial handling under containment, bath and probe sonication, UV-Vis stability series, and dynamic light scattering with zeta potential.</p>
+              <ul class="xp-tags"><li>Nanomaterial handling</li><li>Sonication</li><li>UV-Vis</li><li>Colloidal stability</li></ul>
             </article>
           </li>
           <li class="xp-item" data-cat="education">
             <span class="xp-dot" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span>
             <article class="xp-card">
               <div class="xp-head">
-                <span class="xp-date">Expected May 2027</span>
+                <span class="xp-date">Expected Spring 2027</span>
                 <span class="xp-type xp-education">Education</span>
               </div>
               <h3>M.S. Nanoscience</h3>
@@ -374,7 +508,7 @@
               </div>
               <h3>Research &amp; Teaching Assistant</h3>
               <p class="xp-org">Valley View University, Ghana</p>
-              <p class="xp-desc">Supported health-services research from study design to manuscript, leading to a co-authored paper in <em>Geriatric Nursing</em>, and helped teach undergraduate nursing classes and lab sessions.</p>
+              <p class="xp-desc">Supported health-services research from study design to manuscript, leading to co-authored papers in <em>Geriatric Nursing</em> and <em>BMC Nursing</em>, and helped teach undergraduate nursing classes and lab sessions.</p>
               <ul class="xp-tags"><li>Study design</li><li>SPSS</li><li>Teaching</li></ul>
             </article>
           </li>
@@ -418,71 +552,104 @@
           <button class="chip" data-filter="life" type="button">Life</button>
         </div>
         <div class="gallery-grid">
-          <button class="gallery-item" data-cat="lab" data-full="./assets/gallery/g01.jpg" data-caption="In the lab at JSNN" type="button" aria-label="Open photo: In the lab at JSNN">
-            <img src="./assets/gallery/g01_t.jpg" alt="In the lab at JSNN" loading="lazy" />
-            <span class="gallery-cap">In the lab at JSNN</span>
+          <button class="gallery-item" style="--fy: 35%" data-cat="lab" data-full="./assets/gallery/g01.jpg" data-caption="In the lab at JSNN" type="button" aria-label="Open photo: In the lab at JSNN">
+            <img src="./assets/gallery/g01_t.jpg" width="394" height="520" alt="In the lab at JSNN" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Lab</span><span class="gallery-text">In the lab at JSNN</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="lab" data-full="./assets/gallery/g02.jpg" data-caption="At the bench, JSNN" type="button" aria-label="Open photo: At the bench, JSNN">
-            <img src="./assets/gallery/g02_t.jpg" alt="At the bench, JSNN" loading="lazy" />
-            <span class="gallery-cap">At the bench, JSNN</span>
+          <button class="gallery-item" style="--fy: 35%" data-cat="lab" data-full="./assets/gallery/g02.jpg" data-caption="At the bench, JSNN" type="button" aria-label="Open photo: At the bench, JSNN">
+            <img src="./assets/gallery/g02_t.jpg" width="480" height="520" alt="At the bench, JSNN" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Lab</span><span class="gallery-text">At the bench, JSNN</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="lab" data-full="./assets/gallery/g03.jpg" data-caption="Lab work, JSNN" type="button" aria-label="Open photo: Lab work, JSNN">
-            <img src="./assets/gallery/g03_t.jpg" alt="Lab work, JSNN" loading="lazy" />
-            <span class="gallery-cap">Lab work, JSNN</span>
+          <button class="gallery-item" style="--fy: 30%" data-cat="lab" data-full="./assets/gallery/g03.jpg" data-caption="Lab work, JSNN" type="button" aria-label="Open photo: Lab work, JSNN">
+            <img src="./assets/gallery/g03_t.jpg" width="344" height="520" alt="Lab work, JSNN" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Lab</span><span class="gallery-text">Lab work, JSNN</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="lab" data-full="./assets/gallery/g04.jpg" data-caption="Among the reagents" type="button" aria-label="Open photo: Among the reagents">
-            <img src="./assets/gallery/g04_t.jpg" alt="Among the reagents" loading="lazy" />
-            <span class="gallery-cap">Among the reagents</span>
+          <button class="gallery-item" style="--fy: 62%" data-cat="lab" data-full="./assets/gallery/g04.jpg" data-caption="Among the reagents" type="button" aria-label="Open photo: Among the reagents">
+            <img src="./assets/gallery/g04_t.jpg" width="304" height="520" alt="Among the reagents" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Lab</span><span class="gallery-text">Among the reagents</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="lab" data-full="./assets/gallery/g05.jpg" data-caption="At JSNN, UNC Greensboro" type="button" aria-label="Open photo: At JSNN, UNC Greensboro">
-            <img src="./assets/gallery/g05_t.jpg" alt="At JSNN, UNC Greensboro" loading="lazy" />
-            <span class="gallery-cap">At JSNN, UNC Greensboro</span>
+          <button class="gallery-item" style="--fy: 25%" data-cat="lab" data-full="./assets/gallery/g05.jpg" data-caption="At JSNN, UNC Greensboro" type="button" aria-label="Open photo: At JSNN, UNC Greensboro">
+            <img src="./assets/gallery/g05_t.jpg" width="401" height="520" alt="At JSNN, UNC Greensboro" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Lab</span><span class="gallery-text">At JSNN, UNC Greensboro</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="clinical" data-full="./assets/gallery/g06.jpg" data-caption="My nursing years" type="button" aria-label="Open photo: My nursing years">
-            <img src="./assets/gallery/g06_t.jpg" alt="My nursing years" loading="lazy" />
-            <span class="gallery-cap">My nursing years</span>
+          <button class="gallery-item" style="--fy: 25%" data-cat="clinical" data-full="./assets/gallery/g06.jpg" data-caption="My nursing years" type="button" aria-label="Open photo: My nursing years">
+            <img src="./assets/gallery/g06_t.jpg" width="396" height="520" alt="My nursing years" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Clinical</span><span class="gallery-text">My nursing years</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="milestones" data-full="./assets/gallery/g07.jpg" data-caption="Graduation day, Valley View University" type="button" aria-label="Open photo: Graduation day, Valley View University">
-            <img src="./assets/gallery/g07_t.jpg" alt="Graduation day, Valley View University" loading="lazy" />
-            <span class="gallery-cap">Graduation day, Valley View University</span>
+          <button class="gallery-item" style="--fy: 22%" data-cat="milestones" data-full="./assets/gallery/g07.jpg" data-caption="Graduation day, Valley View University" type="button" aria-label="Open photo: Graduation day, Valley View University">
+            <img src="./assets/gallery/g07_t.jpg" width="466" height="520" alt="Graduation day, Valley View University" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Milestone</span><span class="gallery-text">Graduation day, Valley View University</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="life" data-full="./assets/gallery/g08.jpg" data-caption="On campus" type="button" aria-label="Open photo: On campus">
-            <img src="./assets/gallery/g08_t.jpg" alt="On campus" loading="lazy" />
-            <span class="gallery-cap">On campus</span>
+          <button class="gallery-item" style="--fy: 38%" data-cat="life" data-full="./assets/gallery/g08.jpg" data-caption="On campus" type="button" aria-label="Open photo: On campus">
+            <img src="./assets/gallery/g08_t.jpg" width="340" height="520" alt="On campus" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">On campus</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
-          <button class="gallery-item" data-cat="life" data-full="./assets/gallery/g09.jpg" data-caption="A snowy day in Greensboro" type="button" aria-label="Open photo: A snowy day in Greensboro">
-            <img src="./assets/gallery/g09_t.jpg" alt="A snowy day in Greensboro" loading="lazy" />
-            <span class="gallery-cap">A snowy day in Greensboro</span>
+          <button class="gallery-item" style="--fy: 40%" data-cat="life" data-full="./assets/gallery/g09.jpg" data-caption="A snowy day in Greensboro" type="button" aria-label="Open photo: A snowy day in Greensboro">
+            <img src="./assets/gallery/g09_t.jpg" width="401" height="520" alt="A snowy day in Greensboro" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">A snowy day in Greensboro</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
+          </button>
+          <button class="gallery-item" style="--fy: 40%" data-cat="life" data-full="./assets/gallery/g10.jpg" data-caption="Autumn portrait, November 2026" type="button" aria-label="Open photo: Autumn portrait, November 2026">
+            <img src="./assets/gallery/g10_t.jpg" width="442" height="520" alt="Autumn portrait, November 2026" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">Autumn portrait, November 2026</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
+          </button>
+          <button class="gallery-item" style="--fy: 25%" data-cat="life" data-full="./assets/gallery/g11.jpg" data-caption="Autumn, November 2026" type="button" aria-label="Open photo: Autumn, November 2026">
+            <img src="./assets/gallery/g11_t.jpg" width="355" height="520" alt="Autumn, November 2026" loading="lazy" />
+            <span class="gallery-cap"><span class="gallery-tag">Life</span><span class="gallery-text">Autumn, November 2026</span></span>
+            <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
           </button>
         </div>
       </section>
 
       <section id="skills" class="fade-in">
         <h2>Key Skills</h2>
-        <div class="skills-grid">
+        <div class="skills-grid skill-groups">
+          <div class="card">
+            <h3><i class="fas fa-gauge-high"></i> Instrumentation</h3>
+            <ul>
+              <li>Dynamic light scattering and zeta potential, operated independently</li>
+              <li>UV-Vis spectrophotometry: OD600, growth curves, colloidal stability</li>
+              <li>Synergy H1 multi-mode microplate reader</li>
+              <li>Probe and bath sonication for nanomaterial dispersion</li>
+              <li>Fluorescence and optical microscopy</li>
+            </ul>
+          </div>
           <div class="card">
             <h3><i class="fas fa-microscope"></i> Laboratory</h3>
             <ul>
+              <li>Quantitative microbial adhesion assays and control design</li>
               <li>Bacterial and fungal culture, aseptic technique</li>
-              <li>Quantitative adhesion assays and control design</li>
-              <li>UV-Vis spectrophotometry, plate-reader fluorescence</li>
-                          </ul>
+              <li>GFP-reporter fluorescence assays</li>
+              <li>Nanomaterial handling under containment (MWCNTs)</li>
+              <li>SOP authoring and surface conditioning protocols</li>
+            </ul>
           </div>
           <div class="card">
             <h3><i class="fas fa-chart-line"></i> Data</h3>
             <ul>
-              <li>Python (NumPy, Pandas, Matplotlib)</li>
+              <li>Python (NumPy, Pandas, Matplotlib, scikit-learn)</li>
               <li>GraphPad Prism, SPSS, Excel</li>
-                            <li>Git, GitHub, HTML, CSS, JavaScript</li>
+              <li>Pre-registration and multi-condition statistical comparison</li>
+              <li>Git, GitHub, HTML, CSS, JavaScript</li>
             </ul>
           </div>
           <div class="card">
             <h3><i class="fas fa-user-nurse"></i> Clinical</h3>
             <ul>
-              <li>Registered General Nurse (Ghana)</li>
+              <li>Registered General Nurse (Ghana), NCLEX-RN passed 2026</li>
               <li>Infection prevention</li>
-              <li>Adverse-event reporting and quality improvement</li>
-                          </ul>
+              <li>Adverse-event recognition and escalation</li>
+              <li>EHR and laboratory information systems</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -506,92 +673,15 @@
         </div>
       </section>
 
-      <section id="projects" class="fade-in">
-        <h2>I Also Build Tools</h2>
-        <p class="visuals-intro">
-          Web projects from before and alongside my research.
-        </p>
-        <div class="project-grid">
-          <div class="project-card">
-            <h3>
-              <a
-                href="https://my-nclex-trainer.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >NCLEX Adaptive Trainer</a
-              >
-            </h3>
-            <p>
-              A free NCLEX-RN study app: clinical-judgment scenarios with AI
-              rationales, a 430-fact high-yield cheat sheet and the 2026 test
-              plan. Built with Next.js, Supabase and OpenAI.
-            </p>
-          </div>
-          <div class="project-card">
-            <h3>
-              <a
-                href="https://deforestation-phi.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Urban Shade Initiative</a
-              >
-            </h3>
-            <p>
-              A public-health awareness site on how urban tree loss affects
-              heat, air quality and community health in Ghana and the US.
-              Co-created with Michael Ago Tetteh (Liberty University School of
-              Public Health); I built the site.
-            </p>
-          </div>
-          <div class="project-card">
-            <h3>
-              <a
-                href="https://healthyou-front-end.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >HealthYou Web App</a
-              >
-            </h3>
-            <p>
-              A health-habits web app with reminders, rotating health tips and a
-              BMI calculator. Built in HTML, CSS and JavaScript.
-            </p>
-          </div>
-          <div class="project-card">
-            <h3>
-              <a
-                href="https://ticktask-six.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Ticktask</a
-              >
-            </h3>
-            <p>
-              A task manager with due dates, priorities, reminders and
-              real-time sync. Built with React and Firebase.
-            </p>
-          </div>
-          <div class="project-card">
-            <h3>
-              <a
-                href="https://www.gulfconsolidated.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Gulf Consolidated</a
-              >
-            </h3>
-            <p>Front-end work on a corporate website.</p>
-          </div>
-        </div>
-      </section>
-
       <section id="contact" class="fade-in">
         <h2>Contact</h2>
         <div class="contact-grid">
           <div class="contact-details">
             <p>
-              I welcome questions about my research, collaboration and PhD or
-              research opportunities.
+              I am seeking PhD positions for Fall 2027 and laboratory roles in
+              microbiology, environmental and water science, or quality control
+              from June 2027. I also welcome questions about my research and
+              collaboration.
             </p>
             <div
               class="contact-actions"
@@ -657,31 +747,152 @@
           </div>
         </div>
       </section>
+      <section id="projects" class="fade-in">
+        <h2>I Also Build Tools</h2>
+        <p class="visuals-intro">
+          Web projects from before and alongside my research.
+        </p>
+        <div class="project-grid">
+          <div class="project-card">
+            <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            <span class="project-url">my-nclex-trainer.vercel.app</span>
+            <h3>
+              <a
+                href="https://my-nclex-trainer.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >NCLEX Adaptive Trainer</a
+              >
+            </h3>
+            <p>
+              A free NCLEX-RN study app: clinical-judgment scenarios with AI
+              rationales, a 430-fact high-yield cheat sheet and the 2026 test
+              plan.
+            </p>
+            <ul class="project-stack" aria-label="Built with"><li>Next.js</li><li>Supabase</li><li>OpenAI</li></ul>
+          </div>
+          <div class="project-card">
+            <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            <span class="project-url">deforestation-phi.vercel.app</span>
+            <h3>
+              <a
+                href="https://deforestation-phi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Urban Shade Initiative</a
+              >
+            </h3>
+            <p>
+              A public-health awareness site on how urban tree loss affects
+              heat, air quality and community health in Ghana and the US.
+              Co-created with Michael Ago Tetteh (Liberty University School of
+              Public Health); I built the site.
+            </p>
+            <ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="project-card">
+            <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            <span class="project-url">healthyou-front-end.vercel.app</span>
+            <h3>
+              <a
+                href="https://healthyou-front-end.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >HealthYou Web App</a
+              >
+            </h3>
+            <p>
+              A health-habits web app with reminders, rotating health tips and a
+              BMI calculator.
+            </p>
+            <ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="project-card">
+            <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            <span class="project-url">ticktask-six.vercel.app</span>
+            <h3>
+              <a
+                href="https://ticktask-six.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Ticktask</a
+              >
+            </h3>
+            <p>
+              A task manager with due dates, priorities, reminders and
+              real-time sync.
+            </p>
+            <ul class="project-stack" aria-label="Built with"><li>React</li><li>Firebase</li></ul>
+          </div>
+          <div class="project-card">
+            <span class="project-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            <span class="project-url">gulfconsolidated.com</span>
+            <h3>
+              <a
+                href="https://www.gulfconsolidated.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Gulf Consolidated</a
+              >
+            </h3>
+            <p>Front-end work on a corporate website.</p>
+            <ul class="project-stack" aria-label="Built with"><li>Client work</li></ul>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <p>&copy; 2026 Emmanuel Opoku-Adjei</p>
-      <div class="footer-links">
-        <a href="#hero">Back to top</a>
-        <a href="#contact">Contact</a>
-        <a
-          href="https://orcid.org/0009-0008-2895-8719"
-          target="_blank"
-          rel="noopener noreferrer"
-          >ORCID</a
-        >
-        <a
-          href="https://www.linkedin.com/in/emmanuelopokuadjei/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >LinkedIn</a
-        >
-        <a
-          href="https://github.com/Chiefopoku"
-          target="_blank"
-          rel="noopener noreferrer"
-          >GitHub</a
-        >
+    <footer class="site-footer">
+      <div class="footer-glow" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="footer-name" href="#hero">Emmanuel Opoku-Adjei</a>
+          <p class="footer-tagline">
+            Registered nurse turned laboratory scientist, studying how microbes
+            attach to surfaces and what that means for infection, resistance
+            and water.
+          </p>
+          <p class="footer-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Seeking PhD positions for Fall 2027 and laboratory roles from June 2027
+          </p>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer">
+          <h2 class="footer-heading">Explore</h2>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#journey">Experience</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Connect</h2>
+          <ul class="footer-social">
+            <li><a href="https://orcid.org/0009-0008-2895-8719" target="_blank" rel="noopener noreferrer"><i class="fab fa-orcid" aria-hidden="true"></i>ORCID</a></li>
+            <li><a href="https://scholar.google.com/citations?user=_1tc9A8AAAAJ" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
+            <li><a href="https://www.researchgate.net/profile/Emmanuel-Opoku-Adjei" target="_blank" rel="noopener noreferrer"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a></li>
+            <li><a href="https://www.linkedin.com/in/emmanuelopokuadjei/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+            <li><a href="https://github.com/Chiefopoku" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-actions">
+          <h2 class="footer-heading">Get in touch</h2>
+          <button id="footerEmail" class="footer-btn footer-btn-primary" type="button">Email me</button>
+          <a class="footer-btn" href="./assets/Emmanuel_Opoku-Adjei_CV.pdf" download>Download CV</a>
+          <p class="footer-place"><i class="fas fa-location-dot" aria-hidden="true"></i>Greensboro, North Carolina</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> Emmanuel Opoku-Adjei</p>
+        <p class="footer-built">Hand-built with HTML, CSS and JavaScript</p>
+        <a class="footer-top" href="#hero">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
     </footer>
 
@@ -695,7 +906,7 @@
       </figure>
       <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
     </div>
-    <script src="./script.js?v=2"></script>
-    <script src="./modern.js?v=3"></script>
+    <script src="./script.js?v=4"></script>
+    <script src="./modern.js?v=9"></script>
   </body>
 </html>

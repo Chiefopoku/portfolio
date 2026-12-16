@@ -983,26 +983,113 @@ footer p {
    BACK TO TOP BUTTON
    ================================================ */
 .back-to-top {
-  display: none;
+  --btt-size: 52px;
   position: fixed;
-  bottom: 35px;
-  right: 35px;
-  background: var(--primary);
-  color: #fff;
-  border: none;
+  right: 28px;
+  bottom: 28px;
+  width: var(--btt-size);
+  height: var(--btt-size);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--card-border, rgba(15, 23, 42, 0.08));
   border-radius: 50%;
-  padding: 12px 14px;
-  font-size: 20px;
+  background: var(--card, rgba(255, 255, 255, 0.72));
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  color: var(--primary);
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.86);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.4s,
+    box-shadow 0.3s ease,
+    color 0.25s ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s,
+    box-shadow 0.3s ease,
+    color 0.25s ease;
 }
 
-.back-to-top:hover {
-  background: linear-gradient(120deg, var(--primary), var(--accent));
+/* fill that rises in on hover */
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #14b8a6 0%, #0ea5e9 55%, #6366f1 100%);
+  transform: scale(0.2);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.btt-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.btt-ring circle { fill: none; stroke-width: 2.5; }
+.btt-track { stroke: var(--card-border, rgba(15, 23, 42, 0.1)); }
+.btt-progress {
+  stroke: url(#bttGrad);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.btt-arrow {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
   color: #fff;
-  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(14, 165, 233, 0.35);
+}
+.back-to-top:hover::before,
+.back-to-top:focus-visible::before {
+  transform: scale(1);
+  opacity: 1;
+}
+.back-to-top:hover .btt-arrow { transform: translateY(-3px); }
+.back-to-top:active { transform: scale(0.94); }
+.back-to-top:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .back-to-top { --btt-size: 46px; right: 18px; bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top.is-visible,
+  .back-to-top::before,
+  .btt-arrow,
+  .btt-progress { transition: none; }
+  .back-to-top { transform: none; }
+  .back-to-top:hover .btt-arrow { transform: none; }
 }
 
 /* ================================================

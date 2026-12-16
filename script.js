@@ -59,25 +59,34 @@ window.addEventListener("resize", () => {
 // Dark/Light Mode with Storage
 // ==========================
 const themeToggle = document.getElementById("themeToggle");
-const body = document.body;
+const root = document.documentElement;
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-// Apply saved theme
-if (localStorage.getItem("theme") === "dark") {
-  body.dataset.theme = "dark";
-  themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-}
+// The theme itself is applied in <head> before first paint; this keeps the
+// icon in sync and lets the device setting apply until the visitor chooses.
+const syncThemeIcon = () => {
+  const dark = root.dataset.theme === "dark";
+  themeToggle.innerHTML = `<i class="fas fa-${dark ? "sun" : "moon"}" aria-hidden="true"></i>`;
+  themeToggle.setAttribute("aria-pressed", String(dark));
+};
+const savedTheme = () => {
+  try { return localStorage.getItem("theme"); } catch (e) { return null; }
+};
+syncThemeIcon();
 
-// Toggle theme
+darkQuery.addEventListener?.("change", (e) => {
+  if (savedTheme()) return;
+  if (e.matches) root.dataset.theme = "dark";
+  else delete root.dataset.theme;
+  syncThemeIcon();
+});
+
 themeToggle.addEventListener("click", () => {
-  if (body.dataset.theme === "dark") {
-    body.dataset.theme = "";
-    localStorage.setItem("theme", "light");
-    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-  } else {
-    body.dataset.theme = "dark";
-    localStorage.setItem("theme", "dark");
-    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-  }
+  const goDark = root.dataset.theme !== "dark";
+  if (goDark) root.dataset.theme = "dark";
+  else delete root.dataset.theme;
+  try { localStorage.setItem("theme", goDark ? "dark" : "light"); } catch (e) {}
+  syncThemeIcon();
 });
 
 // ==========================
@@ -120,7 +129,11 @@ function type() {
   }
   setTimeout(type, typingSpeed);
 }
-type();
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  typingText.textContent = phrases[0];
+} else {
+  type();
+}
 
 // ==========================
 // Scroll Reveal Animations
@@ -237,16 +250,46 @@ updateActiveNav();
 // Back-to-Top Button
 // ==========================
 const backToTop = document.createElement("button");
-backToTop.classList.add("back-to-top");
-backToTop.innerHTML = "⬆️";
+backToTop.type = "button";
+backToTop.className = "back-to-top";
 backToTop.setAttribute("aria-label", "Back to top");
+// A ring that fills with scroll progress, around an arrow that lifts on hover.
+backToTop.innerHTML = `
+  <svg class="btt-ring" viewBox="0 0 52 52" aria-hidden="true">
+    <defs>
+      <linearGradient id="bttGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#14b8a6" />
+        <stop offset="55%" stop-color="#0ea5e9" />
+        <stop offset="100%" stop-color="#6366f1" />
+      </linearGradient>
+    </defs>
+    <circle class="btt-track" cx="26" cy="26" r="23" />
+    <circle class="btt-progress" cx="26" cy="26" r="23" />
+  </svg>
+  <svg class="btt-arrow" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+  </svg>`;
 document.body.appendChild(backToTop);
 
-window.addEventListener("scroll", () => {
-  backToTop.style.display = window.scrollY > 600 ? "block" : "none";
-});
+const bttRing = backToTop.querySelector(".btt-progress");
+const BTT_LEN = 2 * Math.PI * 23;
+bttRing.style.strokeDasharray = BTT_LEN;
+
+const updateBackToTop = () => {
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - doc.clientHeight;
+  const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+  bttRing.style.strokeDashoffset = BTT_LEN * (1 - p);
+  backToTop.classList.toggle("is-visible", window.scrollY > 600);
+};
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+window.addEventListener("resize", updateBackToTop);
+updateBackToTop();
+
 backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  backToTop.blur();
 });
 
 // ==========================

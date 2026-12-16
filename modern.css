@@ -895,3 +895,1350 @@ main > section,
   background: linear-gradient(var(--card), var(--card)), var(--bg);
 }
 .xp-card { position: relative; z-index: 1; }
+
+/* =========================================================
+   INTERACTION LAYER (Dec 2026)
+   Adds: tap pill glide on filter groups, origin aware mobile
+   menu, and a progress sweep on the copy-email button.
+   Velocity tilt lives in modern.js on top of the existing
+   .tilt rules above.
+   ========================================================= */
+
+/* ---------- Tap pill glide / toggle squad ----------
+   One pill slides between chips instead of each filling
+   independently. .has-glide is added by JS, so the plain
+   .chip.active fill above remains the no-JS fallback. */
+.gallery-filters { position: relative; }
+.gallery-filters.has-glide .chip {
+  background: transparent;
+  box-shadow: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.gallery-filters.has-glide .chip.active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+.gallery-filters.has-glide .chip:not(.active):hover {
+  border-color: var(--primary);
+}
+.chip-glide {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--grad);
+  box-shadow: 0 8px 20px var(--glow);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+.chip-glide.ready { opacity: 1; }
+.gallery-filters .chip { position: relative; z-index: 1; }
+
+/* ---------- Origin aware menu ----------
+   The mobile nav unfolds from the toggle that opened it,
+   layered on the existing max-height accordion in styles.css.
+   --ox is set in JS from the toggle's measured centre. */
+@media (max-width: 768px) {
+  header.nav-anim nav {
+    transform-origin: var(--ox, 100%) top;
+    transform: scale(0.94);
+    transition:
+      max-height 0.35s ease,
+      opacity 0.3s ease,
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  header.nav-anim.nav-open nav { transform: scale(1); }
+  header.nav-anim nav .nav-link {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  header.nav-anim.nav-open nav .nav-link { opacity: 1; transform: none; }
+}
+
+/* ---------- Button to progress ----------
+   The copy button sweeps a fill, then confirms. */
+.copy-email-btn { position: relative; overflow: hidden; isolation: isolate; }
+.copy-email-btn .copy-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.copy-email-btn.is-working .copy-fill { transform: scaleX(1); }
+.copy-email-btn.is-done { color: #fff; border-color: transparent; }
+.copy-email-btn.is-done .copy-fill { transform: scaleX(1); transition: none; }
+.copy-email-btn .copy-tick {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  vertical-align: -1px;
+  transition: width 0.3s ease 0.1s;
+}
+.copy-email-btn.is-done .copy-tick { width: 1.1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-glide,
+  .copy-email-btn .copy-fill,
+  .copy-email-btn .copy-tick,
+  header.nav-anim nav,
+  header.nav-anim nav .nav-link { transition: none !important; }
+}
+
+/* Publication groups */
+.pub-list .pub-group {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 1.4rem 0 0.6rem;
+}
+.pub-list .pub-group:first-child { margin-top: 0; }
+
+/* =========================================================
+   ROBUSTNESS + CONTENT (Dec 2026)
+   ========================================================= */
+
+/* Content stays visible if JavaScript is off or blocked.
+   The <head> script adds .js; only then do sections start hidden. */
+html:not(.js) .fade-in,
+html:not(.js) .card,
+html:not(.js) .project-card,
+html:not(.js) .timeline-card {
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .card,
+  .project-card,
+  .timeline-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Screen-reader-only text */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Availability line in the hero */
+.hero-content .hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 auto 1.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: rgba(15, 23, 42, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #e2fdf8;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+  animation: statusPulse 2.4s ease-out infinite;
+}
+@keyframes statusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+@media (max-width: 768px) {
+  .hero-content .hero-status { font-size: 0.82rem; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-dot { animation: none; }
+}
+
+/* ---------- Publications card alignment (Dec 2026) ----------
+   The card had no inner padding, so entries ran to its edges and
+   the first label was clipped by the rounded corner. Entries now
+   share one inset, and the accent bar is a pseudo-element so all
+   four corners can round consistently. */
+.about-card.pub-list {
+  padding: 1.8rem 1.8rem 1.6rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.pub-list .pub-group {
+  margin: 1.6rem 0 0.7rem;
+  padding-left: 0.1rem;
+}
+.pub-list .pub-group:first-child { margin-top: 0; }
+.pub-list p:not(.pub-links) {
+  position: relative;
+  margin: 0 0 0.8rem;
+  padding: 1rem 1.2rem 1rem 1.35rem;
+  border: 0;
+  border-image: none;
+  border-radius: 14px;
+  background: rgba(20, 184, 166, 0.05);
+}
+.pub-list p:not(.pub-links)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 14px 0 0 14px;
+  background: var(--grad);
+}
+[data-theme="dark"] .pub-list p:not(.pub-links) {
+  background: rgba(45, 212, 191, 0.06);
+}
+.pub-list .pub-links {
+  gap: 0.6rem;
+  margin: 1.3rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--card-border);
+}
+@media (max-width: 600px) {
+  .about-card.pub-list { padding: 1.2rem 1rem 1.1rem; }
+  .pub-list p:not(.pub-links) { padding: 0.9rem 0.95rem 0.9rem 1.15rem; }
+}
+
+/* ---------- Skip link (Dec 2026) ----------
+   Hidden until a keyboard user tabs to it, then slides in. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10001;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+  transform: translateY(-160%);
+  transition: transform 0.25s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+#mainContent:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
+
+/* ---------- Hero hint chip (Dec 2026) ----------
+   Sits at the top of the hero so it is seen on arrival, on every
+   screen size, and fades once the visitor has tried the field. */
+#hero .hero-hint {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  background: rgba(6, 18, 31, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(226, 232, 240, 0.92) !important;
+  font-size: 0.82rem !important;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: hintIn 0.7s 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#hero .hero-hint.is-done {
+  opacity: 0;
+  transform: translate(-50%, -10px);
+}
+#hero .hint-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+  animation: hintPulse 2s ease-in-out infinite;
+}
+@keyframes hintIn {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes hintPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.6; }
+}
+@media (max-width: 760px) {
+  #hero .hero-hint { display: inline-flex; top: 14px; font-size: 0.76rem !important; }
+}
+
+/* fewer cells, and those behind the text are dimmed further */
+#microbeCanvas {
+  -webkit-mask-image: radial-gradient(ellipse 42% 52% at 50% 54%, rgba(0, 0, 0, 0.18), #000 78%);
+  mask-image: radial-gradient(ellipse 42% 52% at 50% 54%, rgba(0, 0, 0, 0.18), #000 78%);
+}
+
+/* =========================================================
+   IMAGE CARDS (Dec 2026)
+   ========================================================= */
+
+/* ---------- Gallery: even grid of framed photo cards ----------
+   Replaces the masonry columns, which read top-to-bottom and left
+   ragged gaps when filtered. Every tile is 4:5 and cropped around
+   the face (--fy set per photo). Captions are always visible, so
+   touch screens get them too. */
+.gallery-grid {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 760px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+.gallery-item {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  isolation: isolate;
+  background: var(--card);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--fy, 35%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+/* gradient ring that appears on hover */
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.gallery-item .gallery-cap {
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  background: rgba(6, 18, 31, 0.5);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 1;
+  transform: none;
+  z-index: 2;
+}
+.gallery-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+.gallery-text {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: #fff;
+}
+.gallery-zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(6, 18, 31, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.gallery-zoom svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(14, 165, 233, 0.22);
+  }
+  .gallery-item:hover img { transform: scale(1.07); }
+  .gallery-item:hover::after,
+  .gallery-item:hover .gallery-zoom { opacity: 1; transform: none; }
+}
+.gallery-item:focus-visible {
+  outline: none;
+}
+.gallery-item:focus-visible::after,
+.gallery-item:focus-visible .gallery-zoom { opacity: 1; transform: none; }
+@media (max-width: 480px) {
+  .gallery-item .gallery-cap { left: 6px; right: 6px; bottom: 6px; padding: 0.45rem 0.6rem; }
+  .gallery-text { font-size: 0.76rem; }
+  .gallery-zoom { display: none; }
+}
+
+/* ---------- Talk card: framed feature photo ---------- */
+.talk-card { overflow: hidden; }
+.talk-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px 22px 0 0;
+}
+.talk-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 18, 31, 0.35) 0%, transparent 35%, transparent 70%, rgba(6, 18, 31, 0.25) 100%);
+  pointer-events: none;
+}
+.talk-card .talk-media img {
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+  object-position: 50% 22%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .talk-card:hover .talk-media img { transform: scale(1.05); }
+}
+.talk-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.8rem 0.38rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(6, 18, 31, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.talk-badge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #5eead4;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.talk-card figcaption {
+  position: relative;
+  padding: 1.15rem 1.3rem 1.3rem;
+  gap: 0.35rem;
+}
+.talk-card figcaption::before {
+  content: "";
+  position: absolute;
+  left: 1.3rem;
+  top: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--grad);
+}
+.talk-card figcaption strong {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item,
+  .gallery-item img,
+  .talk-card .talk-media img { transition: none; }
+}
+
+/* =========================================================
+   FOOTER (Dec 2026)
+   Four columns on desktop: who you are and what you're seeking,
+   site sections, research profiles, and direct actions.
+   ========================================================= */
+footer.site-footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 4rem;
+  padding: 0;
+  text-align: left;
+  color: #cbd5e1;
+  background: linear-gradient(170deg, #06121f 0%, #0a1a2c 60%, #081624 100%) !important;
+  border-top: 0;
+  box-shadow: none;
+}
+/* gradient hairline across the top */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--grad);
+  opacity: 0.85;
+}
+.footer-glow {
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16), transparent 65%);
+  pointer-events: none;
+}
+.footer-inner {
+  position: relative;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 3.4rem 1.5rem 2.4rem;
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr 1.1fr 1.1fr;
+  gap: 2.4rem;
+}
+.site-footer p { margin: 0; font-weight: 400; letter-spacing: 0; }
+.footer-name {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-decoration: none;
+}
+.footer-tagline {
+  margin-top: 0.7rem !important;
+  max-width: 36ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #94a3b8;
+}
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.2rem !important;
+  padding: 0.45rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: rgba(94, 234, 212, 0.06);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #e2fdf8;
+}
+.footer-heading {
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+.footer-heading::after { display: none !important; }
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.footer-col a {
+  color: #cbd5e1 !important;
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-col ul a { display: inline-flex; align-items: center; gap: 0.6rem; }
+.footer-col ul a:hover,
+.footer-col ul a:focus-visible { color: #fff !important; transform: translateX(3px); }
+.footer-social i {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  color: #5eead4;
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.footer-social a:hover i { background: var(--grad); color: #fff; border-color: transparent; }
+.footer-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.footer-btn {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 170px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #e2e8f0 !important;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.footer-btn:hover { transform: translateY(-2px); border-color: #5eead4; }
+.footer-btn-primary { background: var(--grad); border-color: transparent; color: #fff !important; }
+.footer-btn-primary:hover { border-color: transparent; box-shadow: 0 10px 24px rgba(14, 165, 233, 0.3); }
+.footer-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem !important;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+.footer-place i { color: #5eead4; }
+.footer-bottom {
+  position: relative;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.82rem;
+  color: #64748b;
+}
+.footer-bottom p { color: #94a3b8; }
+.footer-built { color: #64748b !important; }
+.footer-top {
+  color: #5eead4 !important;
+  text-decoration: none;
+  font-weight: 600;
+}
+.footer-top:hover span { display: inline-block; transform: translateY(-2px); }
+.site-footer a:focus-visible,
+.site-footer button:focus-visible { outline: 2px solid #5eead4; outline-offset: 3px; border-radius: 8px; }
+
+@media (max-width: 980px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  /* actions become a single row across the full width */
+  .footer-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1rem;
+  }
+  .footer-actions .footer-heading { width: 100%; margin-bottom: 0.2rem; }
+  .footer-place { margin-top: 0 !important; }
+}
+@media (max-width: 560px) {
+  .footer-inner { gap: 2rem 1.2rem; padding-top: 2.8rem; }
+  .footer-btn { min-width: 0; flex: 1 1 140px; }
+  .footer-place { width: 100%; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-col a, .footer-btn { transition: none; }
+}
+
+/* =========================================================
+   SECTION-SPECIFIC CARD DESIGNS (Dec 2026)
+   Each section gets its own treatment instead of one shared
+   glass box: News as a timeline, Interests as numbered tiles,
+   Research as tagged project cards, Skills as chip groups and
+   Projects as link cards.
+   ========================================================= */
+
+/* ---------- News: vertical timeline, no boxes ---------- */
+#news .news-list {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 0;
+}
+#news .news-list::before {
+  content: "";
+  position: absolute;
+  left: 111px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #14b8a6, #0ea5e9 60%, rgba(99, 102, 241, 0));
+}
+#news .news-list li {
+  position: relative;
+  grid-template-columns: 96px 1fr;
+  gap: 2.4rem;
+  padding: 0 0 1.5rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+}
+#news .news-list li:hover { transform: none; }
+#news .news-list li::before {
+  content: "";
+  position: absolute;
+  left: 105px;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid #14b8a6;
+  box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.12);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+#news .news-list li:first-child::before { background: #14b8a6; }
+#news .news-list li:hover::before { transform: scale(1.25); background: #14b8a6; }
+#news .news-date { text-align: right; }
+#news .news-text { color: var(--muted); line-height: 1.6; transition: color 0.2s ease; }
+#news .news-list li:hover .news-text { color: var(--text); }
+@media (max-width: 760px) {
+  #news .news-list::before { left: 6px; }
+  #news .news-list li { grid-template-columns: 1fr; gap: 0.2rem; padding-left: 2rem; }
+  #news .news-list li::before { left: 0; }
+  #news .news-date { text-align: left; }
+}
+
+/* ---------- Research Interests: numbered tiles ---------- */
+#interests .interests-grid {
+  counter-reset: interest;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+#interests .card {
+  counter-increment: interest;
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem 1.5rem 1.5rem !important;
+  border-radius: 20px !important;
+}
+#interests .card::after {
+  content: counter(interest, decimal-leading-zero);
+  position: absolute;
+  top: 0.7rem;
+  right: 1.1rem;
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.13;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+#interests .card:hover::after { opacity: 0.32; transform: translateY(-2px); }
+#interests .card h3 {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-right: 3rem;
+}
+#interests .card h3 i {
+  margin: 0;
+  border-radius: 50%;
+  color: var(--primary);
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  box-shadow: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+#interests .card:hover h3 i { background: var(--grad); color: #fff; border-color: transparent; }
+
+/* ---------- Current Research: tagged project cards ---------- */
+#research .research-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.2rem;
+}
+#research .card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.6rem 1.6rem 1.9rem !important;
+  border-radius: 18px !important;
+  background: var(--grad) 0 0 / 5px 100% no-repeat, var(--card) !important;
+}
+.research-tag {
+  display: inline-flex;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(20, 184, 166, 0.22);
+}
+#research .card h3 { font-size: 1.12rem; margin-bottom: 0.5rem; color: var(--text); }
+#research .card h3 i {
+  width: auto;
+  height: auto;
+  margin-right: 0.55rem;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--primary);
+}
+
+/* ---------- Key Skills: chip groups ---------- */
+#skills .skill-groups {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+#skills .card {
+  padding: 1.4rem 1.4rem 1.5rem !important;
+  border-radius: 20px !important;
+  background: transparent !important;
+  border: 1.5px dashed rgba(20, 184, 166, 0.4) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  transform: none !important;
+}
+#skills .card::before { display: none; }
+#skills .card:hover { border-color: rgba(14, 165, 233, 0.6) !important; }
+#skills .card h3 { color: var(--text); font-size: 1rem; margin-bottom: 0; }
+#skills .card h3 i {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+#skills .card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+#skills .card li {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.83rem;
+  line-height: 1.35;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+#skills .card li:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+/* ---------- Projects: link cards ---------- */
+#projects .project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.2rem;
+}
+#projects .project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 1.35rem !important;
+  border-radius: 20px !important;
+  text-align: left;
+}
+#projects .project-card h3 { margin: 0; padding-right: 2.8rem; font-size: 1.08rem; }
+#projects .project-card h3 a { color: var(--text); text-decoration: none; }
+/* the whole card is the link */
+#projects .project-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+#projects .project-card:hover h3 a { color: var(--primary); }
+#projects .project-card:focus-within { outline: 2px solid var(--primary); outline-offset: 3px; }
+#projects .project-card h3 a:focus-visible { outline: none; }
+#projects .project-card p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+.project-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--muted);
+  opacity: 0.85;
+}
+.project-arrow {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.project-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#projects .project-card:hover .project-arrow {
+  background: var(--grad);
+  border-color: transparent;
+  transform: translate(2px, -2px);
+}
+#projects .project-card:hover .project-arrow svg { stroke: #fff; }
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: auto 0 0;
+  padding: 0.7rem 0 0;
+  list-style: none;
+}
+.project-stack li {
+  padding: 0.22rem 0.6rem;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.09);
+}
+[data-theme="dark"] .project-stack li { color: #a5b4fc; background: rgba(129, 140, 248, 0.14); }
+
+@media (prefers-reduced-motion: reduce) {
+  #news .news-list li::before,
+  #interests .card::after,
+  #skills .card li,
+  .project-arrow { transition: none; }
+}
+
+/* =========================================================
+   ABOUT PHOTO (Dec 2026)
+   The photo sits in a white frame on a slowly morphing,
+   cell-like gradient blob, with two floating credential chips.
+   Replaces the offset-shadow treatment above.
+   ========================================================= */
+.about-layout { gap: 3rem; }
+.about-photo {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 18px 0;
+}
+.about-photo::before { display: none !important; }
+.about-blob {
+  position: absolute;
+  inset: 4% -2% 14% 2%;
+  z-index: -1;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  background: var(--grad);
+  opacity: 0.9;
+  animation: aboutMorph 16s ease-in-out infinite;
+}
+.about-blob-2 {
+  inset: 14% -8% 4% -6%;
+  opacity: 0.28;
+  filter: blur(28px);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+@keyframes aboutMorph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+  33% { border-radius: 63% 37% 45% 55% / 55% 61% 39% 45%; transform: rotate(6deg); }
+  66% { border-radius: 36% 64% 52% 48% / 47% 35% 65% 53%; transform: rotate(-5deg); }
+}
+.about-frame {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 7px solid #fff;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+  transform: rotate(-2deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+}
+[data-theme="dark"] .about-frame { border-color: #15233a; }
+.about-photo .about-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 0;
+  box-shadow: none !important;
+  filter: none;
+  transform: none !important;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .about-photo:hover .about-frame {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 30px 60px rgba(14, 165, 233, 0.25);
+  }
+  .about-photo:hover .about-frame img { transform: scale(1.05) !important; }
+}
+.about-chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 90%;
+  padding: 0.5rem 0.85rem 0.5rem 0.6rem;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  animation: aboutFloat 6s ease-in-out infinite;
+}
+[data-theme="dark"] .about-chip {
+  background: rgba(17, 25, 40, 0.82);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.about-chip svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--grad);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-chip-lab { top: 8%; left: -6%; }
+.about-chip-rn { bottom: 16%; right: -8%; animation-delay: -3s; }
+@keyframes aboutFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.about-photo figcaption { margin-top: 1.6rem !important; }
+@media (max-width: 760px) {
+  .about-photo { max-width: 320px; padding: 18px 14px 0; }
+  .about-chip { font-size: 0.72rem; }
+  .about-chip-lab { left: -2%; }
+  .about-chip-rn { right: -2%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-blob, .about-chip { animation: none; }
+  .about-frame, .about-photo .about-frame img { transition: none; }
+}
+
+/* =========================================================
+   HERO: split layout with framed portrait (Dec 2026)
+   Text on the left, portrait on the right in the same blob
+   and frame family as the About photo, tilted the other way.
+   Stacks on tablets and phones with the portrait first.
+   ========================================================= */
+#hero .hero-content.hero-split {
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 3.5rem;
+  padding: 4.6rem 2rem 4rem;
+  text-align: left;
+}
+.hero-copy h2 { font-size: clamp(2rem, 4vw, 2.9rem) !important; line-height: 1.15; }
+.hero-copy h2,
+.hero-copy #typing-text,
+.hero-copy > p { text-align: left; }
+.hero-copy .hero-badges { margin: 1.6rem 0; }
+.hero-copy .hero-cta { justify-content: flex-start; }
+.hero-copy .hero-status { margin: 0 0 1.4rem; }
+.hero-portrait {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: 100%;
+  max-width: 370px;
+  margin: 0;
+  padding: 22px 18px;
+  pointer-events: auto;
+}
+.hero-portrait .about-blob { opacity: 0.85; }
+.hero-portrait .about-blob-2 { opacity: 0.4; }
+.hero-portrait .about-frame {
+  transform: rotate(2.5deg);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.hero-portrait .about-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .hero-portrait:hover .about-frame { transform: rotate(0deg) translateY(-4px); }
+  .hero-portrait:hover .about-frame img { transform: scale(1.04); }
+}
+/* the field is visible around the text column and the portrait */
+#microbeCanvas {
+  -webkit-mask-image: radial-gradient(ellipse 34% 46% at 32% 52%, rgba(0, 0, 0, 0.2), #000 80%);
+  mask-image: radial-gradient(ellipse 34% 46% at 32% 52%, rgba(0, 0, 0, 0.2), #000 80%);
+}
+@media (max-width: 900px) {
+  #hero .hero-content.hero-split {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 5rem 1.2rem 4.5rem;
+    text-align: center;
+  }
+  .hero-portrait { order: -1; max-width: 230px; padding: 16px 12px; }
+  .hero-copy .hero-cta { justify-content: center; }
+  .hero-copy .hero-status { margin: 0 auto 1.4rem; }
+  .hero-copy h2,
+  .hero-copy #typing-text,
+  .hero-copy > p { text-align: center; }
+  #microbeCanvas {
+    -webkit-mask-image: radial-gradient(ellipse 45% 55% at 50% 60%, rgba(0, 0, 0, 0.2), #000 80%);
+    mask-image: radial-gradient(ellipse 45% 55% at 50% 60%, rgba(0, 0, 0, 0.2), #000 80%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait .about-frame, .hero-portrait .about-frame img { transition: none; }
+}
+
+/* =========================================================
+   DESKTOP HEADER: one slim row (Dec 2026)
+   Brand on the left, menu in the middle-right, theme toggle
+   at the far right. Before, the name, tagline, toggle and menu
+   stacked into three rows and filled about a third of a laptop
+   screen. Phones keep their existing hamburger layout.
+   ========================================================= */
+@media (min-width: 769px) {
+  header,
+  header.glass { padding: 0.65rem 1.5rem; }
+  header.header-scrolled { padding: 0.5rem 1.5rem; }
+  .header-content {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 1.4rem;
+    row-gap: 0.5rem;
+  }
+  .header-top { display: contents; }
+  .brand { grid-column: 1; text-align: left; }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.22rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .brand p {
+    margin: 0.1rem 0 0;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+  header nav {
+    grid-column: 2;
+    justify-self: end;
+    margin: 0;
+    padding: 0.28rem;
+    gap: 0.1rem;
+    flex-wrap: nowrap;
+  }
+  .nav-link { font-size: 0.86rem; padding: 0.42rem 0.8rem; white-space: nowrap; }
+  .header-controls { grid-column: 3; width: auto; }
+  #themeToggle {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  #themeToggle:hover { color: var(--primary); border-color: var(--primary); transform: rotate(-12deg); }
+}
+@media (min-width: 769px) and (max-width: 1180px) {
+  .brand p { display: none; }
+  .nav-link { font-size: 0.82rem; padding: 0.38rem 0.6rem; }
+}
+@media (min-width: 769px) and (max-width: 960px) {
+  .header-content { grid-template-columns: 1fr auto; }
+  header nav { grid-column: 1 / -1; grid-row: 2; justify-self: center; flex-wrap: wrap; }
+}
+/* scrolled (dark) header: keep the menu and toggle readable */
+.header-scrolled nav {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.header-scrolled #themeToggle {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* =========================================================
+   DESKTOP ALIGNMENT + SPACING (Dec 2026)
+   One shared column: header, hero and every section start at
+   the same left edge (1180px wide, 2rem gutters). Vertical
+   gaps between sections are trimmed.
+   ========================================================= */
+@media (min-width: 769px) {
+  /* header items share one row */
+  header,
+  header.glass,
+  header.header-scrolled { padding-left: 0; padding-right: 0; }
+  .header-content { max-width: 1180px; padding: 0 2rem; }
+  .brand,
+  header nav,
+  .header-controls { grid-row: 1; }
+
+  /* same column as the header */
+  #hero { padding-left: 0; padding-right: 0; }
+  #hero .hero-content.hero-split { max-width: 1180px; padding-left: 2rem; padding-right: 2rem; }
+  main > section {
+    max-width: 1180px;
+    padding: 3.2rem 2rem;
+  }
+  main > section > h2 { margin-bottom: 1.4rem; }
+  section .visuals-intro { margin-top: -0.4rem; }
+
+  /* blocks that were centred inside the column now start on its edge */
+  #news .news-list,
+  .about-card.pub-list { margin-left: 0; margin-right: 0; }
+  #news .news-list { max-width: 860px; }
+  #about .about-card { max-width: none; margin: 0; }
+  .about-layout { grid-template-columns: minmax(260px, 360px) 1fr; gap: 3.5rem; }
+}
+@media (min-width: 769px) and (max-width: 960px) {
+  .brand, .header-controls { grid-row: 1; }
+  header nav { grid-row: 2; }
+}
+@media (min-width: 769px) {
+  main > section { padding: 2.6rem 2rem; }
+  main > section:first-child { padding-top: 3.4rem; }
+  /* even rows: 6 interests as 3 + 3, 4 research cards as 2 + 2 */
+  #interests .interests-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #research .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* section intros line up with their headings */
+  section .visuals-intro { text-align: left; margin-left: 0; }
+  /* publications use the full column like the other sections */
+  .about-card.pub-list { max-width: none; }
+}
+@media (min-width: 769px) and (max-width: 1000px) {
+  #interests .interests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 769px) {
+  #skills .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.header-scrolled .nav-link.active,
+.header-scrolled .nav-link:hover {
+  color: #5eead4 !important;
+  background: rgba(94, 234, 212, 0.14) !important;
+}
+@media (min-width: 769px) {
+  /* CV: a compact strip instead of a large card around one button */
+  #cv .cv-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.4rem 1.8rem;
+    text-align: left;
+  }
+  #cv .cv-card p { margin: 0; }
+  #cv .cv-actions { margin: 0; flex: none; }
+
+  /* Contact: equal-height cards, tighter link list */
+  .contact-grid { align-items: stretch; }
+  .contact-details { display: flex; flex-direction: column; justify-content: center; }
+  .contact-cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: 0.7rem 1.2rem;
+  }
+  .contact-cta p { margin: 0; }
+
+  /* footer on the same column as everything else */
+  .footer-inner,
+  .footer-bottom { max-width: 1180px; padding-left: 2rem; padding-right: 2rem; }
+}
+#news .news-list li:last-child { padding-bottom: 0; }
