@@ -2307,3 +2307,31 @@ footer.site-footer {
 .header-scrolled .nav-link:not(.nav-cta):not(.active) { color: #e2e8f0 !important; }
 .header-scrolled .nav-link:not(.nav-cta):not(.active):hover { color: #5eead4 !important; }
 .header-scrolled .brand p { color: #94a3b8 !important; }
+
+/* =========================================================
+   FIXES (Dec 2026 review)
+   ========================================================= */
+@media (max-width: 768px) {
+  /* Closed phone menu: take its links out of the keyboard Tab order.
+     Visibility switches after the close animation, so the fade still plays. */
+  header nav {
+    visibility: hidden;
+    transition:
+      max-height 0.35s ease,
+      opacity 0.3s ease,
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.38s;
+  }
+  header.nav-open nav {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  /* Slimmer phone header: smaller name, tagline hidden */
+  .brand h1 { font-size: 1.1rem; }
+  .brand p { display: none; }
+}
+@media (min-width: 769px) {
+  /* The phone menu's staggered delays are set inline on each link;
+     cancel them on desktop so hover feedback is immediate. */
+  .nav-link { transition-delay: 0s !important; }
+}

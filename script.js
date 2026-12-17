@@ -18,6 +18,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (document.querySelector(href)) {
       e.preventDefault();
       scrollToSection(href);
+      if (href === "#mainContent") document.querySelector(href).focus({ preventScroll: true });
     }
   });
 });
@@ -127,7 +128,7 @@ function type() {
   }
 
   let typingSpeed = isDeleting ? 60 : 120;
-  if (!isDeleting && letterIndex === currentPhrase.length) {
+  if (!isDeleting && letterIndex > currentPhrase.length) {
     typingSpeed = 1500; // pause before deleting
     isDeleting = true;
   } else if (isDeleting && letterIndex === 0) {
@@ -154,7 +155,9 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.2 }
+  // threshold 0, not 0.2: sections taller than five screens (Experience on
+  // phones) can never be 20% visible, so they would stay hidden forever.
+  { threshold: 0, rootMargin: "0px 0px -12% 0px" }
 );
 
 document
