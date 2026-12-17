@@ -26,7 +26,7 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 
 ## Features
 
-- **Hero:** the research question beside a microscope-style lens. Inside it, a mixed community of rods, curved and spiral cells, cocci, yeast and pseudohyphae swims and drifts; cells near the cursor attach and fluoresce green, and a click or tap lays down a conditioning film that draws cells in.
+- **Hero:** the research question over a living background. A mixed community of rods, curved and spiral cells, cocci, yeast and pseudohyphae swims and drifts across the whole hero; cells near the cursor attach and fluoresce green, and a click or tap anywhere lays down a conditioning film that draws cells in.
 - **Themes:** light and dark modes, with a glass-style design.
 - **Cards:** tilt and spotlight effects.
 - **Navigation:** a scroll progress bar and smooth navigation that highlights the active section.
@@ -48,7 +48,7 @@ index.html        all page content
 styles.css        base styles and light/dark themes
 script.js         time-based theme, navigation, scroll spy, reveals
 modern.css        modern layer: hero, cards, timeline, gallery
-modern.js         hero lens animation, tilt cards, timeline, gallery lightbox
+modern.js         hero cell-field animation, tilt cards, timeline, gallery lightbox
 404.html          custom not-found page (root-relative paths)
 sitemap.xml
 robots.txt        points search engines to the sitemap

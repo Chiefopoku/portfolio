@@ -144,11 +144,19 @@ window.siteOdometer = (el, value) => {
   const countEl = document.getElementById("lensCount");
   let lastCount = -1;
   const tip = document.getElementById("lensTip");
-  const S = 460, R = S / 2;
+  // the field now covers the whole hero; cells float freely behind the text
+  const host = document.getElementById("hero") || cv.parentElement;
+  let W = 0, H = 0;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cv.width = S * dpr;
-  cv.height = S * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sizeField = () => {
+    const r = host.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  sizeField();
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  const INK = [28, 46, 38];
 
   const SWIM = [[181, 201, 184], [134, 173, 154], [214, 163, 124]];
   const YEAST = [[217, 176, 140], [217, 228, 218]];
@@ -156,7 +164,8 @@ window.siteOdometer = (el, value) => {
   const GFP = [74, 222, 128], WHITE = [255, 255, 255];
   const KINDS = ["rod", "rod", "rod", "vibrio", "spiro", "cocci", "strep", "yeast", "yeast", "hypha"];
   const MOTILE = { rod: 1, vibrio: 1, spiro: 1 };
-  const MAX = 46, TARGET = 22;
+  const MAX = 80;
+  const TARGET = Math.round(Math.max(16, Math.min(42, (W * H) / 26000)));
   let cells = [], films = [], last = 0, running = true;
   const pointer = { x: 0, y: 0, active: false };
 
@@ -171,9 +180,8 @@ window.siteOdometer = (el, value) => {
     kind = kind || pick(KINDS);
     z = z || pick([0.7, 0.85, 1, 1, 1]);
     if (x == null) {
-      const t = rand(0, TAU), r = Math.sqrt(Math.random()) * (R - 34);
-      x = R + Math.cos(t) * r;
-      y = R + Math.sin(t) * r;
+      x = rand(0, W);
+      y = rand(0, H);
     }
     const c = {
       kind, z, x, y, vx: 0, vy: 0, a: rand(0, TAU), phase: rand(0, TAU),
@@ -270,16 +278,10 @@ window.siteOdometer = (el, value) => {
     c.y += c.vy * f;
     c.phase += (c.kind === "spiro" ? 0.45 : 0.28) * (1 - hold) * f;
 
-    // the lens is a closed field: cells bounce off the rim and swim back in
-    const dx = c.x - R, dy = c.y - R, d = Math.hypot(dx, dy) || 1, lim = R - 10 - size(c) * 0.6;
-    if (d > lim) {
-      const nx = dx / d, ny = dy / d;
-      c.x = R + nx * lim;
-      c.y = R + ny * lim;
-      const vn = c.vx * nx + c.vy * ny;
-      if (vn > 0) { c.vx -= 2 * vn * nx; c.vy -= 2 * vn * ny; }
-      if (mot) c.a = Math.atan2(-ny, -nx) + rand(-0.8, 0.8);
-    }
+    // free field: cells drift off one edge and come back on the other
+    const m = 40;
+    if (c.x < -m) c.x = W + m; else if (c.x > W + m) c.x = -m;
+    if (c.y < -m) c.y = H + m; else if (c.y > H + m) c.y = -m;
 
     // firmly attached rods occasionally divide, growing the microcolony
     if (c.stuck > 0.97) {
@@ -342,9 +344,11 @@ window.siteOdometer = (el, value) => {
 
   const drawCell = (c) => {
     const g = ease(Math.max(0, (c.stuck - 0.35) / 0.65));
-    const col = mix(c.col, GFP, g);
-    const alpha = Math.min(1, c.alpha + g * 0.25);
-    const rim = mix(col, WHITE, 0.4);
+    const dk = isDark();
+    // on the light page the pastel cells are deepened so they read on cream
+    const col = mix(dk ? c.col : mix(c.col, INK, 0.35), GFP, g);
+    const alpha = Math.min(1, c.alpha * (dk ? 1 : 0.8) + g * 0.25);
+    const rim = dk ? mix(col, WHITE, 0.4) : mix(col, INK, 0.3);
     if (g > 0.02) {
       const Rg = size(c) * 2.4, gr = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Rg);
       gr.addColorStop(0, rgba(GFP, 0.32 * g));
@@ -491,8 +495,8 @@ window.siteOdometer = (el, value) => {
   const drawSurface = () => {
     if (!pointer.active) return;
     const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 46);
-    g.addColorStop(0, "rgba(255,255,255,0.08)");
-    g.addColorStop(1, "rgba(255,255,255,0)");
+    g.addColorStop(0, isDark() ? "rgba(255,255,255,0.08)" : "rgba(95,141,122,0.12)");
+    g.addColorStop(1, isDark() ? "rgba(255,255,255,0)" : "rgba(95,141,122,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(pointer.x, pointer.y, 46, 0, TAU);
@@ -501,11 +505,8 @@ window.siteOdometer = (el, value) => {
 
   const render = (f = 0) => {
     const st = cells.filter((c) => c.stuck > 0.3);
-    ctx.clearRect(0, 0, S, S);
+    ctx.clearRect(0, 0, W, H);
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(R, R, R, 0, TAU);
-    ctx.clip();
     cells.sort((a, b) => a.z - b.z);
     drawFilms(f);
     drawSurface();
@@ -528,18 +529,17 @@ window.siteOdometer = (el, value) => {
     if (running) requestAnimationFrame(step);
   };
 
-  // ---- input: the canvas is scaled by CSS, so map to its 460px field ----
+  // ---- input: the whole hero is the surface ----
   const local = (e) => {
-    const r = cv.getBoundingClientRect(), k = S / r.width;
-    return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k };
+    const r = host.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
-  const inLens = (p) => Math.hypot(p.x - R, p.y - R) < R;
-  cv.addEventListener("pointermove", (e) => {
-    const p = local(e);
-    Object.assign(pointer, p, { active: inLens(p) });
+  const interactive = (t) => t.closest && t.closest("a, button, input, textarea, select, label");
+  host.addEventListener("pointermove", (e) => {
+    Object.assign(pointer, local(e), { active: true });
   });
-  cv.addEventListener("pointerleave", () => (pointer.active = false));
-  cv.addEventListener("pointerup", (e) => {
+  host.addEventListener("pointerleave", () => (pointer.active = false));
+  host.addEventListener("pointerup", (e) => {
     if (e.pointerType !== "mouse") pointer.active = false;
   });
   // lay down a conditioning film at p; a few swimmers arrive with it
@@ -547,19 +547,18 @@ window.siteOdometer = (el, value) => {
     films.push({ x: p.x, y: p.y, life: 1, grow: 0 });
     if (films.length > 4) films.shift();
     for (let i = 0; i < 3 && cells.length < MAX; i++) {
-      const t = rand(0, TAU), dist = Math.min(110, R - 30 - Math.hypot(p.x - R, p.y - R) * 0.2);
-      let x = p.x + Math.cos(t) * dist, y = p.y + Math.sin(t) * dist;
-      const dd = Math.hypot(x - R, y - R);
-      if (dd > R - 30) { x = R + ((x - R) * (R - 30)) / dd; y = R + ((y - R) * (R - 30)) / dd; }
+      const t = rand(0, TAU), dist = rand(90, 150);
+      const x = Math.max(10, Math.min(W - 10, p.x + Math.cos(t) * dist));
+      const y = Math.max(10, Math.min(H - 10, p.y + Math.sin(t) * dist));
       const c = makeCell(x, y, pick(["rod", "rod", "vibrio", "spiro"]), 1);
       c.a = Math.atan2(p.y - y, p.x - x);
       cells.push(c);
     }
     if (tip) tip.classList.add("is-done");
   };
-  cv.addEventListener("click", (e) => {
-    const p = local(e);
-    if (inLens(p)) condition(p);
+  host.addEventListener("click", (e) => {
+    if (interactive(e.target)) return;
+    condition(local(e));
   });
   // keyboard (and screen reader) route: the hint is a real button that
   // conditions a patch near the centre, then reports the attached count
@@ -568,8 +567,7 @@ window.siteOdometer = (el, value) => {
   if (tip) {
     let holdTimer = 0;
     tip.addEventListener("click", () => {
-      const t = rand(0, TAU), r = rand(0, 80);
-      const p = { x: R + Math.cos(t) * r, y: R + Math.sin(t) * r };
+      const p = { x: rand(W * 0.58, W * 0.9), y: rand(H * 0.25, H * 0.65) };
       condition(p);
       // without a mouse there is no cursor to act as the surface, so hold
       // a virtual one on the conditioned patch for a few seconds
@@ -590,7 +588,7 @@ window.siteOdometer = (el, value) => {
   }
   if (tip && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
     const tt = tip.querySelector(".hq-tip-text");
-    if (tt) tt.textContent = "Tap the lens to condition the surface";
+    if (tt) tt.textContent = "Tap anywhere to condition the surface";
   }
 
   for (let i = 0; i < TARGET; i++) cells.push(makeCell());
@@ -600,14 +598,15 @@ window.siteOdometer = (el, value) => {
     running = false;
     for (let i = 0; i < 7; i++) {
       const c = cells[i];
-      Object.assign(c, { x: R * 0.7 + rand(-30, 30), y: R * 1.1 + rand(-24, 24), z: 1, stuck: 1 });
+      Object.assign(c, { x: W * 0.78 + rand(-34, 34), y: H * 0.45 + rand(-26, 26), z: 1, stuck: 1 });
     }
     separate(cells.filter((c) => c.stuck > 0.3));
     render();
     if (tip) tip.hidden = true;
     return;
   }
-  // pause when the lens is off screen
+  window.addEventListener("resize", () => { sizeField(); if (!running) render(); });
+  // pause when the hero is off screen
   new IntersectionObserver(([en]) => {
     const was = running;
     running = en.isIntersecting;
@@ -615,7 +614,7 @@ window.siteOdometer = (el, value) => {
       last = 0;
       requestAnimationFrame(step);
     }
-  }).observe(cv);
+  }).observe(host);
   requestAnimationFrame(step);
 })();
 

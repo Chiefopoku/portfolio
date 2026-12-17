@@ -3143,3 +3143,29 @@ button.hq-tip.is-done:hover { opacity: 1; transition-delay: 0s; }
 .sk-go .sk-steps li { animation: skFade 0.4s calc(1.3s + var(--i, 0) * 0.15s) forwards; }
 @keyframes skPop { to { transform: scale(1); } }
 @media (max-width: 1024px) { .sk-lead .sk-viz.sk-plate { max-width: 520px; margin-left: auto; margin-right: auto; } }
+
+/* =========================================================
+   Hero field (Dec 2026): cells float freely across the whole
+   hero behind the text; no lens. Click anywhere to condition.
+   ========================================================= */
+#hero.hq { position: relative; isolation: isolate; overflow: hidden; cursor: crosshair; }
+#hero.hq a, #hero.hq button { cursor: pointer; }
+.hq-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+.hq-wrap { grid-template-columns: minmax(0, 1fr) 320px !important; min-height: min(78svh, 760px); align-items: center; }
+.hq-copy { position: relative; }
+.hq-copy::before {
+  content: ""; position: absolute; inset: -60px -80px -60px -120px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, var(--bg) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 45%, color-mix(in srgb, var(--bg) 0%, transparent) 100%);
+}
+.hq-fieldui { grid-column: 2; align-self: end; justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; margin-bottom: 1rem; }
+.hq-fieldui .hq-tip { position: static; transform: none; }
+.hq-fieldui .hq-count { position: static; display: flex; gap: 0.4rem; align-items: baseline; }
+.hq-fieldui .hq-count b { display: inline; }
+.hq-cta-top { display: flex !important; }
+@media (max-width: 1024px) {
+  .hq-wrap { grid-template-columns: 1fr !important; min-height: 0; }
+  .hq-fieldui { grid-column: 1; justify-self: start; align-items: flex-start; margin: 0; }
+}
+.hq-meta { position: relative; }
+.hq-meta::before { content: ""; position: absolute; inset: -6px -14px -10px; z-index: -1; border-radius: 14px; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }

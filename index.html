@@ -79,7 +79,7 @@
       })();
     </script>
     <link rel="stylesheet" href="./styles.css?v=6" />
-    <link rel="stylesheet" href="./modern.css?v=50" />
+    <link rel="stylesheet" href="./modern.css?v=51" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -142,6 +142,7 @@
     </header>
 
     <section id="hero" class="hq" aria-labelledby="hero-title">
+      <canvas id="lensCanvas" class="hq-field" aria-hidden="true"></canvas>
       <div class="hq-wrap">
         <div class="hq-copy">
           <div class="hq-lab">
@@ -161,29 +162,21 @@
             <a href="#cv" class="btn btn-outline">CV &amp; Résumé</a>
           </div>
         </div>
-        <figure class="hq-lens" aria-labelledby="lensCaption" aria-describedby="lensDesc">
-          <canvas id="lensCanvas" width="460" height="460" aria-hidden="true"></canvas>
-          <span class="hq-ret" aria-hidden="true"></span>
+        <div class="hq-fieldui">
           <button type="button" class="hq-tip" id="lensTip" aria-describedby="lensDesc">
-            <span class="hq-tip-text" aria-hidden="true">Hover to attract &middot; click to condition the surface</span>
+            <span class="hq-tip-text" aria-hidden="true">Hover to attract &middot; click anywhere to condition the surface</span>
             <span class="sr-only">Condition the surface (adds a coating that draws cells in to attach)</span>
           </button>
           <span class="hq-count" aria-hidden="true"><b id="lensCount">0</b>cells attached</span>
-          <span class="hq-scale" aria-hidden="true"><i></i>5 &micro;m</span>
           <p class="sr-only" id="lensDesc">
-            An animated illustration, not real data. Rod-shaped, curved, spiral and round
-            bacteria, yeast and short chains of yeast cells swim and drift in a circular
-            microscope field. Cells that come close to the surface attach, stop moving and
-            glow green, like cells carrying a fluorescent reporter, and attached rods
-            sometimes divide. Conditioning the surface coats a patch of it, which draws more
-            cells in to attach there. A counter beside the field shows how many cells are attached.
+            An animated illustration in the background, not real data. Rod-shaped, curved,
+            spiral and round bacteria, yeast and short chains of yeast cells swim and drift
+            across the page. Cells that come close to the surface attach, stop moving and glow
+            green, like cells carrying a fluorescent reporter, and attached rods sometimes
+            divide. Conditioning the surface coats a patch of it, which draws more cells in to
+            attach there. A counter shows how many cells are attached.
           </p>
           <p class="sr-only" id="lensLive" aria-live="polite"></p>
-          <figcaption id="lensCaption">Cells swimming, then sticking (simulated)</figcaption>
-        </figure>
-        <div class="hq-cta hq-cta-lens">
-          <a href="#research" class="btn">See my research</a>
-          <a href="#cv" class="btn btn-outline">CV &amp; Résumé</a>
         </div>
         <div class="hq-meta">
           <div>
@@ -907,6 +900,6 @@
       <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
     </div>
     <script src="./script.js?v=11"></script>
-    <script src="./modern.js?v=17"></script>
+    <script src="./modern.js?v=18"></script>
   </body>
 </html>
