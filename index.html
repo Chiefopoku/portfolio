@@ -141,67 +141,53 @@
       </div>
     </header>
 
-    <section id="hero" aria-labelledby="hero-title">
-      <canvas id="microbeCanvas" aria-hidden="true"></canvas>
-      <p class="hero-hint" id="heroHint" aria-hidden="true">
-        <span class="hint-dot"></span>
-        <span class="hint-text">Move your cursor through the field: cells swim in, stick and glow. Click to condition the surface.</span>
-      </p>
-      <div class="hero-overlay"></div>
-      <div class="hero-content hero-split">
-        <div class="hero-copy">
-        <p class="hero-eyebrow">Graduate Research Assistant · UNC Greensboro</p>
-        <h2 id="hero-title"><span>Emmanuel Opoku-Adjei</span></h2>
-        <p id="typing-text" class="typing-line" aria-hidden="true"></p>
-        <p class="sr-only">
-          Registered nurse. Laboratory scientist. Measuring how microbes hold
-          on to surfaces. Antimicrobial resistance, surfaces and water.
-        </p>
-        <p>
-          Investigating microbial-surface interactions through nanoscience and
-          analytical research, with broader interests in water quality,
-          environmental surveillance and One Health.
-        </p>
-        <ul class="hero-badges" aria-label="Career highlights">
-          <li>
-            <span class="badge-number" data-count="4" data-suffix=".00">4.00</span>
-            Graduate GPA, UNC Greensboro
-          </li>
-          <li>
-            <span class="badge-number" data-count="2">2</span>
-            Peer-reviewed publications
-          </li>
-          <li>
-            <span class="badge-number" data-count="2" data-suffix="+">2+</span>
-            Years of clinical nursing
-          </li>
-        </ul>
-        <p class="hero-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          M.S. Nanoscience, May 2027 · Open to PhD (Fall 2027) and lab roles (June 2027)
-        </p>
-        <div class="hero-cta">
-          <a href="#research" class="btn">See My Research</a>
-          <a href="#cv" class="btn btn-outline">CV &amp; Résumé</a>
-        </div>
-        </div>
-        <figure class="hero-portrait">
-          <span class="about-blob" aria-hidden="true"></span>
-          <span class="about-blob about-blob-2" aria-hidden="true"></span>
-          <div class="about-frame">
-            <img
-              src="./assets/portrait_hero_440.jpg"
-              srcset="./assets/portrait_hero_440.jpg 440w, ./assets/portrait_hero_800.jpg 800w"
-              sizes="(max-width: 900px) 220px, 360px"
-              width="440"
-              height="550"
-              alt="Portrait of Emmanuel Opoku-Adjei"
-              fetchpriority="high"
-            />
+    <section id="hero" class="hq" aria-labelledby="hero-title">
+      <div class="hq-wrap">
+        <div class="hq-copy">
+          <div class="hq-lab">
+            <img src="./assets/avatar_120.jpg" width="48" height="48" alt="" />
+            <div>
+              <span>Emmanuel Opoku-Adjei</span>
+              <small>M.S. Nanoscience (May 2027) &middot; UNC Greensboro</small>
+            </div>
           </div>
+          <h2 id="hero-title" class="hq-title">
+            Why do microbes <em>colonize</em> some surfaces more
+            <span class="hq-u">easily</span> than others?
+          </h2>
+          <p class="hq-by">The question that took me <b>from the ward to the lab.</b></p>
+          <div class="hq-cta hq-cta-top">
+            <a href="#research" class="btn">See My Research</a>
+            <a href="#cv" class="btn btn-outline">CV &amp; Résumé</a>
+          </div>
+        </div>
+        <figure class="hq-lens">
+          <canvas id="lensCanvas" width="460" height="460" aria-hidden="true"></canvas>
+          <span class="hq-ret" aria-hidden="true"></span>
+          <span class="hq-tip" id="lensTip" aria-hidden="true">Hover to attract &middot; click to condition the surface</span>
+          <span class="hq-count" aria-hidden="true"><b id="lensCount">0</b>cells attached</span>
+          <span class="hq-scale" aria-hidden="true"><i></i>5 &micro;m</span>
+          <figcaption>Fig. 1. Cells swimming, then sticking (simulated)</figcaption>
         </figure>
+        <div class="hq-meta">
+          <div>
+            <small>Now</small>
+            <p>Graduate Research Assistant, JSNN, UNC Greensboro. GPA 4.00</p>
+          </div>
+          <div>
+            <small>Before</small>
+            <p>Registered nurse in Ghana, 2+ years of clinical practice, including orthopedic care</p>
+          </div>
+          <div>
+            <small>Next</small>
+            <p><span class="status-dot" aria-hidden="true"></span>PhD, Fall 2027 &middot; lab roles from June 2027</p>
+          </div>
+          <div class="hq-cta hq-cta-main">
+            <a href="#research" class="btn">See My Research</a>
+            <a href="#cv" class="btn btn-outline">CV &amp; Résumé</a>
+          </div>
+        </div>
       </div>
-      <a href="#about" class="scroll-cue" aria-label="Scroll to About"></a>
     </section>
 
     <main id="mainContent" tabindex="-1">
