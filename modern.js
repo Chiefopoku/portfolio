@@ -1,3 +1,51 @@
+// ---------- Number odometer (Dec 2026) ----------
+// Renders a value as rolling digit columns. Screen readers get the plain
+// value from a visually hidden copy; the columns are decorative.
+window.siteOdometer = (el, value) => {
+  value = String(value);
+  const digits = [...value].filter((c) => /\d/.test(c)).length;
+  let vis = el.querySelector(".odo-v");
+  if (!vis || vis.dataset.n !== String(digits) || vis.dataset.v.replace(/\d/g, "0") !== value.replace(/\d/g, "0")) {
+    el.classList.add("odo");
+    el.innerHTML = "";
+    const sr = document.createElement("span");
+    sr.className = "sr-only odo-sr";
+    vis = document.createElement("span");
+    vis.className = "odo-v";
+    vis.setAttribute("aria-hidden", "true");
+    vis.dataset.n = String(digits);
+    [...value].forEach((ch) => {
+      if (!/\d/.test(ch)) {
+        const x = document.createElement("span");
+        x.className = "odo-x";
+        x.textContent = ch;
+        vis.appendChild(x);
+        return;
+      }
+      const c = document.createElement("span");
+      c.className = "odo-c";
+      const r = document.createElement("span");
+      r.className = "odo-r";
+      for (let i = 0; i <= 9; i++) {
+        const d = document.createElement("span");
+        d.textContent = i;
+        r.appendChild(d);
+      }
+      c.appendChild(r);
+      vis.appendChild(c);
+    });
+    el.append(sr, vis);
+    vis.getBoundingClientRect(); // start the new columns at 0
+  }
+  vis.dataset.v = value;
+  el.querySelector(".odo-sr").textContent = value;
+  const rolls = vis.querySelectorAll(".odo-r");
+  let k = 0;
+  [...value].forEach((ch) => {
+    if (/\d/.test(ch)) rolls[k++].style.transform = `translateY(${-Number(ch) * 1.15}em)`;
+  });
+};
+
 // =========================================================
 // MODERN LAYER (Oct 2026): microbe hero, tilt cards,
 // scroll progress, timeline draw, magnetic buttons.
@@ -94,6 +142,7 @@
   if (!cv) return;
   const ctx = cv.getContext("2d");
   const countEl = document.getElementById("lensCount");
+  let lastCount = -1;
   const tip = document.getElementById("lensTip");
   const S = 460, R = S / 2;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -463,7 +512,12 @@
     drawMatrix(st);
     for (const c of cells) drawCell(c);
     ctx.restore();
-    if (countEl) countEl.textContent = cells.filter((c) => c.stuck > 0.85).length;
+    const nAttached = cells.filter((c) => c.stuck > 0.85).length;
+    if (countEl && nAttached !== lastCount) {
+      lastCount = nAttached;
+      if (window.siteOdometer && !reduceMotion) window.siteOdometer(countEl, nAttached);
+      else countEl.textContent = nAttached;
+    }
   };
   const step = (now) => {
     const f = last ? Math.min(3, (now - last) / 16.67) : 1;
@@ -799,6 +853,7 @@
     "click",
     (e) => {
       if (!e.target.closest(".chip")) return;
+      if (document.querySelector("#gallery .gallery-grid.is-carousel")) return;
       const before = new Map();
       items.forEach((it) => {
         if (!it.classList.contains("is-hidden")) before.set(it, it.getBoundingClientRect());
@@ -851,4 +906,282 @@
     chips.forEach((c) => c.addEventListener("click", () => requestAnimationFrame(sync)));
     sync();
   });
+})();
+
+
+// ---------- Text decode: hero name settles once on load (Dec 2026) ----------
+(() => {
+  const el = document.querySelector(".hq-name-v");
+  if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = el.textContent;
+  const pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  el.style.minWidth = el.getBoundingClientRect().width + "px";
+  let f = 0;
+  const total = target.length * 2 + 6;
+  const tick = () => {
+    el.textContent = [...target]
+      .map((c, i) => (/[^A-Za-z]/.test(c) || i < (f - 6) / 2 ? c : pool[(Math.random() * pool.length) | 0]))
+      .join("");
+    if (++f <= total) setTimeout(tick, 38);
+    else {
+      el.textContent = target;
+      el.style.minWidth = "";
+    }
+  };
+  setTimeout(tick, 250);
+})();
+
+// ---------- Odometer: hero figures roll up when they come into view ----------
+(() => {
+  const els = document.querySelectorAll("[data-odo]");
+  if (!els.length || !window.siteOdometer) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  els.forEach((el) => window.siteOdometer(el, el.dataset.odo.replace(/\d/g, "0")));
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        setTimeout(() => window.siteOdometer(en.target, en.target.dataset.odo), 200);
+      }),
+    { threshold: 0.6 }
+  );
+  els.forEach((el) => io.observe(el));
+})();
+
+// ---------- Publications: co-author initials fan out (Dec 2026) ----------
+// Tap toggles on touch screens; hover and keyboard focus open it elsewhere.
+(() => {
+  document.querySelectorAll(".pub-avs").forEach((row) => {
+    const entry = row.closest("p");
+    if (!entry) return;
+    entry.classList.add("pub-entry");
+    entry.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      entry.classList.toggle("is-open");
+    });
+  });
+})();
+
+// ---------- Gallery: depth carousel on phones (Dec 2026) ----------
+// Below 600px the grid becomes a swipeable stack. The centre photo opens the
+// existing viewer; tapping a side photo brings it to the centre instead.
+(() => {
+  const grid = document.querySelector("#gallery .gallery-grid");
+  if (!grid) return;
+  const mq = window.matchMedia("(max-width: 600px)");
+  const items = Array.from(grid.querySelectorAll(".gallery-item"));
+  let cur = 0, nav = null, label = null, on = false;
+  const list = () => items.filter((it) => !it.classList.contains("is-hidden"));
+  const layout = () => {
+    const vis = list();
+    if (!vis.length) return;
+    cur = Math.max(0, Math.min(cur, vis.length - 1));
+    items.forEach((it) => {
+      if (it.classList.contains("is-hidden")) it.style.transform = "";
+    });
+    vis.forEach((it, i) => {
+      const d = i - cur, a = Math.abs(d);
+      it.style.transform = `translateX(${d * 46}%) translateZ(${-a * 140}px) rotateY(${-d * 16}deg)`;
+      it.style.zIndex = String(20 - a);
+      it.style.opacity = a > 2 ? "0" : String(1 - a * 0.22);
+      it.style.pointerEvents = a > 2 ? "none" : "";
+      it.tabIndex = a === 0 ? 0 : -1;
+      it.classList.toggle("is-centre", a === 0);
+      it.classList.toggle("is-far", a >= 2);
+      it.setAttribute("aria-hidden", a === 0 ? "false" : "true");
+    });
+    if (label) label.textContent = `${cur + 1} / ${vis.length}`;
+  };
+  const go = (step) => {
+    const n = list().length;
+    cur = (cur + step + n) % n;
+    layout();
+  };
+  const enable = () => {
+    if (on) return;
+    on = true;
+    grid.classList.add("is-carousel");
+    nav = document.createElement("div");
+    nav.className = "gallery-car-nav";
+    nav.innerHTML =
+      '<button type="button" class="gc-prev" aria-label="Previous photo">&#8249;</button>' +
+      '<span class="gc-count" aria-live="polite"></span>' +
+      '<button type="button" class="gc-next" aria-label="Next photo">&#8250;</button>';
+    grid.after(nav);
+    label = nav.querySelector(".gc-count");
+    nav.querySelector(".gc-prev").addEventListener("click", () => go(-1));
+    nav.querySelector(".gc-next").addEventListener("click", () => go(1));
+    layout();
+  };
+  const disable = () => {
+    if (!on) return;
+    on = false;
+    grid.classList.remove("is-carousel");
+    items.forEach((it) => {
+      it.style.transform = it.style.zIndex = it.style.opacity = it.style.pointerEvents = "";
+      it.tabIndex = 0;
+      it.removeAttribute("aria-hidden");
+      it.classList.remove("is-centre", "is-far");
+    });
+    if (nav) nav.remove();
+    nav = label = null;
+  };
+  // a side photo comes to the centre rather than opening the viewer
+  grid.addEventListener(
+    "click",
+    (e) => {
+      if (!on) return;
+      const it = e.target.closest(".gallery-item");
+      if (!it || it.classList.contains("is-centre")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      cur = list().indexOf(it);
+      layout();
+    },
+    true
+  );
+  let sx = null, sy = 0, moved = false;
+  grid.addEventListener("pointerdown", (e) => { if (on) { sx = e.clientX; sy = e.clientY; moved = false; } });
+  grid.addEventListener("pointerup", (e) => {
+    if (!on || sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { moved = true; go(dx < 0 ? 1 : -1); }
+    sx = null;
+  });
+  grid.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } }, true);
+  // re-layout when a filter chip changes what is shown
+  const sig = () => items.map((it) => (it.classList.contains("is-hidden") ? 1 : 0)).join("");
+  let lastSig = sig();
+  new MutationObserver(() => {
+    const now = sig();
+    if (now === lastSig) return; // ignore our own is-centre changes
+    lastSig = now;
+    if (on) { cur = 0; layout(); }
+  }).observe(grid, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  const sync = () => (mq.matches ? enable() : disable());
+  mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync);
+  sync();
+})();
+
+
+// ---------- Technical Competencies: drawings + live culture plate (Dec 2026) ----------
+(() => {
+  const bento = document.querySelector(".sk-bento");
+  if (!bento) return;
+  const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!RM) {
+    // hide the drawings only when JS runs, then play them once on view
+    bento.classList.add("sk-ready");
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { bento.classList.add("sk-go"); io.disconnect(); } }),
+      { threshold: 0.2 }
+    );
+    io.observe(bento);
+  }
+
+  // culture plate: small cells swimming and drifting on agar
+  const cv = bento.querySelector(".sk-dishcv");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, Hh = 0, cx = 0, cy = 0, R = 0, cells = [], run = true, last = 0;
+  const dark = () => document.documentElement.dataset.theme === "dark";
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (a) => a[(Math.random() * a.length) | 0];
+  const COLS = [[134, 173, 154], [214, 163, 124], [181, 201, 184]];
+  const size = () => {
+    const r = cv.getBoundingClientRect();
+    W = r.width; Hh = r.height;
+    cv.width = W * dpr; cv.height = Hh * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = Hh / 2; R = Math.min(W, Hh) / 2 - 4;
+  };
+  const make = () => {
+    const kind = pick(["rod", "rod", "rod", "cocci", "yeast"]);
+    const t = rand(0, 6.283), r = Math.sqrt(Math.random()) * (R - 10);
+    return { kind, x: cx + Math.cos(t) * r, y: cy + Math.sin(t) * r, a: rand(0, 6.283), vx: 0, vy: 0, ph: rand(0, 6.283),
+      run: rand(30, 120), tum: 0, sp: kind === "rod" ? rand(0.4, 0.7) : 0, col: pick(COLS), s: rand(0.42, 0.56) };
+  };
+  const draw = (c) => {
+    const [r, g, b] = c.col;
+    const rim = `rgba(${Math.min(255, r + 40)},${Math.min(255, g + 40)},${Math.min(255, b + 40)},.95)`;
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(c.a);
+    ctx.lineWidth = 0.9;
+    ctx.fillStyle = `rgba(${r},${g},${b},.6)`;
+    if (c.kind === "rod") {
+      const l = 7 * c.s, w = 3.2 * c.s;
+      ctx.strokeStyle = `rgba(${r},${g},${b},.45)`;
+      ctx.beginPath();
+      ctx.moveTo(-l - w * 0.6, 0);
+      for (let i = 1; i <= 7; i++) ctx.lineTo(-l - w * 0.6 - i * 2 * c.s, Math.sin(c.ph - i * 0.9) * 1.6 * c.s);
+      ctx.stroke();
+      ctx.strokeStyle = rim;
+      ctx.beginPath();
+      ctx.moveTo(-l, -w); ctx.lineTo(l, -w); ctx.arc(l, 0, w, -1.5708, 1.5708); ctx.lineTo(-l, w); ctx.arc(-l, 0, w, 1.5708, -1.5708);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (c.kind === "cocci") {
+      ctx.strokeStyle = rim;
+      for (const [px, py] of [[0, 0], [5.5, 1], [2.5, 5], [-3, 4]]) {
+        ctx.beginPath(); ctx.arc(px * c.s, py * c.s, 2.9 * c.s, 0, 6.283); ctx.fill(); ctx.stroke();
+      }
+    } else {
+      ctx.strokeStyle = rim;
+      ctx.beginPath(); ctx.ellipse(0, 0, 6.5 * c.s, 5 * c.s, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(8 * c.s, 0, 3 * c.s, 2.6 * c.s, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  };
+  const frame = (now) => {
+    const f = last ? Math.min(3, (now - last) / 16.67) : 1;
+    last = now;
+    ctx.clearRect(0, 0, W, Hh);
+    const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, 2, cx, cy, R);
+    g.addColorStop(0, dark() ? "#27332c" : "#f3ede0");
+    g.addColorStop(1, dark() ? "#1a221e" : "#e6dcc7");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = dark() ? "rgba(238,242,238,.25)" : "rgba(18,23,20,.25)";
+    ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R - 1, 0, 6.283); ctx.clip();
+    for (const c of cells) {
+      if (!RM) {
+        if (c.kind === "rod") {
+          if (c.tum > 0) { c.tum -= f; c.a += rand(-0.35, 0.35) * f; }
+          else if ((c.run -= f) <= 0) { c.tum = rand(8, 16); c.run = rand(40, 150); }
+          const th = (c.tum > 0 ? 0.15 : 1) * c.sp * 0.06 * f;
+          c.vx += Math.cos(c.a) * th; c.vy += Math.sin(c.a) * th;
+        } else c.a += 0.003 * f;
+        c.vx += rand(-0.015, 0.015) * f; c.vy += rand(-0.015, 0.015) * f;
+        const d = Math.pow(0.94, f); c.vx *= d; c.vy *= d;
+        if (c.kind === "rod" && c.tum <= 0 && Math.hypot(c.vx, c.vy) > 0.1) {
+          let q = Math.atan2(c.vy, c.vx) - c.a; q = Math.atan2(Math.sin(q), Math.cos(q)); c.a += q * 0.08 * f;
+        }
+        c.x += c.vx * f; c.y += c.vy * f; c.ph += 0.3 * f;
+        const dx = c.x - cx, dy = c.y - cy, dd = Math.hypot(dx, dy) || 1, lim = R - 8;
+        if (dd > lim) {
+          const nx = dx / dd, ny = dy / dd;
+          c.x = cx + nx * lim; c.y = cy + ny * lim;
+          const vn = c.vx * nx + c.vy * ny;
+          if (vn > 0) { c.vx -= 2 * vn * nx; c.vy -= 2 * vn * ny; }
+          if (c.kind === "rod") c.a = Math.atan2(-ny, -nx) + rand(-0.7, 0.7);
+        }
+      }
+      draw(c);
+    }
+    ctx.restore();
+    if (run && !RM) requestAnimationFrame(frame);
+  };
+  size();
+  for (let i = 0; i < 20; i++) cells.push(make());
+  window.addEventListener("resize", () => { size(); if (RM || !run) frame(0); });
+  if (RM) { frame(0); return; }
+  new IntersectionObserver(([e]) => {
+    const was = run;
+    run = e.isIntersecting;
+    if (run && !was) { last = 0; requestAnimationFrame(frame); }
+  }).observe(cv);
+  requestAnimationFrame(frame);
 })();

@@ -79,7 +79,7 @@
       })();
     </script>
     <link rel="stylesheet" href="./styles.css?v=6" />
-    <link rel="stylesheet" href="./modern.css?v=46" />
+    <link rel="stylesheet" href="./modern.css?v=49" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -147,7 +147,7 @@
           <div class="hq-lab">
             <img src="./assets/avatar_120.jpg" width="48" height="48" alt="" />
             <div>
-              <span>Emmanuel Opoku-Adjei</span>
+              <span class="hq-name"><span class="sr-only">Emmanuel Opoku-Adjei</span><span class="hq-name-v" aria-hidden="true">Emmanuel Opoku-Adjei</span></span>
               <small>Nanoscience &middot; Microbiology &middot; Antimicrobial Resistance</small>
             </div>
           </div>
@@ -188,7 +188,7 @@
         <div class="hq-meta">
           <div>
             <small>Now</small>
-            <p>Graduate Research Assistant, JSNN, UNC Greensboro. GPA&nbsp;4.00</p>
+            <p>Graduate Research Assistant, JSNN, UNC Greensboro. <span class="nowrap">GPA&nbsp;<span data-odo="4.00">4.00</span></span></p>
           </div>
           <div>
             <small>Before</small>
@@ -196,7 +196,7 @@
           </div>
           <div class="hq-pub">
             <small>Published</small>
-            <p><a href="#publications"><b>2</b> peer-reviewed papers</a><br /><span>BMC Nursing &middot; Geriatric Nursing</span></p>
+            <p><a href="#publications"><b data-odo="2">2</b> peer-reviewed papers</a><br /><span>BMC Nursing &middot; Geriatric Nursing</span></p>
           </div>
           <div>
             <small>Next</small>
@@ -340,44 +340,42 @@
 
       <section id="skills" class="fade-in">
         <h2>Technical Competencies</h2>
-        <div class="skills-grid skill-groups">
-          <div class="card">
-            <h3><i class="fas fa-gauge-high"></i> Instrumentation</h3>
-            <ul>
-              <li>Dynamic light scattering and zeta potential, operated independently</li>
-              <li>UV-Vis spectrophotometry: OD600, growth curves, colloidal stability</li>
-              <li>Synergy H1 multi-mode microplate reader</li>
-              <li>Probe and bath sonication for nanomaterial dispersion</li>
-              <li>Fluorescence and optical microscopy</li>
-            </ul>
+        <div class="sk-bento">
+          <div class="sk-t sk-lead">
+            <div><span class="sk-k">Lead skill · Instrumentation</span><h3>DLS and zeta potential</h3><p>Size distribution, PDI and surface charge of particles and dispersions.</p><span class="sk-badge">Operated independently</span></div>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 220 80" class="sk-viz sk-dls"><path class="sk-area sk-fade" d="M5 75 C 55 75, 65 74, 88 58 S 110 6, 121 6 S 143 46, 165 66 S 205 75, 215 75 Z"/><path class="sk-curve sk-draw" pathLength="1" d="M5 75 C 55 75, 65 74, 88 58 S 110 6, 121 6 S 143 46, 165 66 S 205 75, 215 75"/><line class="sk-zl sk-fade" x1="121" y1="6" x2="121" y2="76"/><text x="140" y="14" class="sk-zt sk-fade">Z-average</text></svg>
           </div>
-          <div class="card">
-            <h3><i class="fas fa-microscope"></i> Laboratory</h3>
-            <ul>
-              <li>Quantitative microbial adhesion assays and control design</li>
-              <li>Bacterial and fungal culture, aseptic technique</li>
-              <li>GFP-reporter fluorescence assays</li>
-              <li>Nanomaterial handling under containment (MWCNTs)</li>
-              <li>SOP authoring and surface conditioning protocols</li>
-            </ul>
+          <div class="sk-t">
+            <div><span class="sk-k">Laboratory</span><h3>Adhesion assay design</h3><p>Quantitative bead-based assays with a defined control set and GFP readouts.</p></div>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 220 64" class="sk-viz sk-beads"><circle class="sk-bd" cx="22" cy="38" r="10"/><circle class="sk-bd" cx="51" cy="48" r="10"/><circle class="sk-bd" cx="80" cy="38" r="10"/><circle class="sk-bd" cx="109" cy="48" r="10"/><circle class="sk-bd" cx="138" cy="38" r="10"/><circle class="sk-bd" cx="167" cy="48" r="10"/><circle class="sk-bd" cx="196" cy="38" r="10"/><rect class="sk-gc" style="--d:0" x="15" y="20" width="14" height="6" rx="3"/><rect class="sk-gc" style="--d:1" x="73" y="20" width="14" height="6" rx="3"/><rect class="sk-gc" style="--d:2" x="131" y="20" width="14" height="6" rx="3"/><rect class="sk-gc" style="--d:3" x="189" y="20" width="14" height="6" rx="3"/></svg>
           </div>
-          <div class="card">
-            <h3><i class="fas fa-chart-line"></i> Data</h3>
-            <ul>
-              <li>Python (NumPy, Pandas, Matplotlib, scikit-learn)</li>
-              <li>GraphPad Prism, SPSS, Excel</li>
-              <li>Pre-specified analysis and multi-condition statistical comparison</li>
-              <li>Git, GitHub, HTML, CSS, JavaScript</li>
-            </ul>
+          <div class="sk-t">
+            <div><span class="sk-k">Instrumentation</span><h3>Growth curves and optical density</h3><p>UV-Vis OD600 and growth curves, and the Synergy H1 multi-mode plate reader.</p></div>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 220 72" class="sk-viz sk-gr"><line class="sk-ax" x1="20" y1="62" x2="214" y2="62"/><line class="sk-ax" x1="20" y1="4" x2="20" y2="62"/><path class="sk-draw" pathLength="1" stroke="#3f6b5a" d="M20,59.95623201817854 L24,59.93974578831105 L28,59.91705994599128 L32,59.88585235732485 L36,59.84293933575853 L40,59.783963324004404 L44,59.70297389008298 L48,59.591871442342004 L52,59.439679683907855 L56,59.23161472173622 L60,58.94793264897658 L64,58.562575203673 L68,58.041713860161785 L72,57.342443180096815 L76,56.41212288681243 L80,55.18922291446536 L84,53.606921684045936 L88,51.60091925669622 L92,49.12248882115563 L96,46.15609025621949 L100,42.73767303031596 L104,38.96621260743747 L108,35.0 L112,31.033787392562527 L116,27.26232696968404 L120,23.843909743780507 L124,20.87751117884438 L128,18.399080743303777 L132,16.393078315954064 L136,14.810777085534639 L140,13.587877113187574 L144,12.657556819903185 L148,11.958286139838215 L152,11.437424796327 L156,11.052067351023418 L160,10.768385278263779 L164,10.560320316092145 L168,10.408128557657996 L172,10.297026109917013 L176,10.216036675995596 L180,10.15706066424147 L184,10.11414764267515 L188,10.082940054008724 L192,10.06025421168895 L196,10.043767981821468 L200,10.031789698419757 L204,10.023088078826206 L208,10.016767506523315"/><path class="sk-draw" pathLength="1" stroke="#a7c4b5" d="M20,59.84533476679595 L24,59.80163522364478 L28,59.74567166487718 L32,59.674055554278944 L36,59.58249618003746 L40,59.46558217235667 L44,59.31652402144052 L48,59.12685994341903 L52,58.88613523144846 L56,58.58157828092308 L60,58.19781681925246 L64,57.716707293387714 L68,57.11738915919275 L72,56.37672033383384 L76,55.47028896315953 L80,54.3742064747958 L84,53.06783009535846 L88,51.53739472463826 L92,49.780225987940184 L96,47.80879056866493 L100,45.653454585670474 L104,43.36270703366033 L108,41.0 L112,38.63729296633967 L116,36.346545414329526 L120,34.19120943133507 L124,32.219774012059816 L128,30.46260527536174 L132,28.932169904641544 L136,27.625793525204195 L140,26.529711036840467 L144,25.623279666166155 L148,24.882610840807253 L152,24.283292706612286 L156,23.802183180747534 L160,23.418421719076917 L164,23.113864768551544 L168,22.87314005658098 L172,22.68347597855948 L176,22.53441782764333 L180,22.41750381996254 L184,22.325944445721056 L188,22.25432833512282 L192,22.19836477635522 L196,22.15466523320405 L200,22.12056194801444 L204,22.09395967995212 L208,22.073215917206447"/><path class="sk-draw" pathLength="1" stroke="#d6a37c" d="M20,59.73317443034597 L24,59.67497130274799 L28,59.60430338083398 L32,59.51861203940513 L36,59.41486614130895 L40,59.28949977663409 L44,59.13835409847118 L48,58.956630790093534 L52,58.73886813022489 L56,58.47895475244637 L60,58.17020067713371 L64,57.80548923936693 L68,57.37753571551342 L72,56.87927657218927 L76,56.30440447294634 L80,55.6480455482888 L84,54.907545236978386 L88,54.08328872986011 L92,53.17943858480747 L96,52.204438736967504 L100,51.17112852247394 L104,50.09634794087451 L108,49.0 L112,47.903652059125484 L116,46.82887147752606 L120,45.795561263032496 L124,44.82056141519253 L128,43.91671127013989 L132,43.09245476302161 L136,42.3519544517112 L140,41.69559552705366 L144,41.12072342781073 L148,40.62246428448659 L152,40.19451076063307 L156,39.82979932286629 L160,39.52104524755363 L164,39.26113186977511 L168,39.043369209906466 L172,38.86164590152882 L176,38.71050022336591 L180,38.58513385869105 L184,38.48138796059487 L188,38.39569661916602 L192,38.32502869725201 L196,38.26682556965403 L200,38.2189396410719 L204,38.179576565369516 L208,38.14724272033426"/><text class="sk-axt" x="2" y="10">OD</text><text class="sk-axt" x="190" y="71">time</text></svg>
           </div>
-          <div class="card">
-            <h3><i class="fas fa-user-nurse"></i> Clinical</h3>
-            <ul>
-              <li>Registered General Nurse (Ghana); NCLEX-RN passed Nov 2026, Arizona licensure pending</li>
-              <li>Infection prevention</li>
-              <li>Adverse-event recognition and escalation</li>
-              <li>EHR and laboratory information systems</li>
-            </ul>
+          <div class="sk-t">
+            <div><span class="sk-k">Data</span><h3>Pre-specified analysis</h3><p>Plans written before the data; multi-condition comparisons in Prism.</p></div>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 220 64" class="sk-viz sk-bars"><rect class="sk-br" style="--d:0" x="14" y="38" width="26" height="24" rx="4" fill="#a7c4b5"/><rect class="sk-br" style="--d:1" x="55" y="20" width="26" height="42" rx="4" fill="#4a7765"/><rect class="sk-br" style="--d:2" x="96" y="44" width="26" height="18" rx="4" fill="#a7c4b5"/><rect class="sk-br" style="--d:3" x="137" y="8" width="26" height="54" rx="4" fill="#3f6b5a"/><rect class="sk-br" style="--d:4" x="178" y="28" width="26" height="34" rx="4" fill="#d6a37c"/><line class="sk-ax" x1="6" y1="62" x2="214" y2="62"/></svg>
+          </div>
+          <div class="sk-t">
+            <div><span class="sk-k">Laboratory</span><h3>Bacterial and fungal culture</h3><p>Routine culture of bacteria and fungi with aseptic technique.</p></div>
+            <canvas class="sk-viz sk-dishcv" aria-hidden="true"></canvas>
+          </div>
+          <div class="sk-t sk-wide">
+            <div><span class="sk-k">Laboratory · Instrumentation</span><h3>Nanomaterial dispersion</h3><p>Carbon nanotubes handled under containment and dispersed by probe and bath sonication, with UV-Vis and DLS stability checks.</p></div>
+            <svg aria-hidden="true" focusable="false" viewBox="44 8 170 80" class="sk-viz sk-cnt"><rect class="sk-vial" x="52" y="14" width="66" height="66" rx="10"/><rect class="sk-liq" x="53" y="30" width="64" height="49" rx="9"/><path class="sk-tube" style="--d:0" d="M58 30 q 6 -4 12 0 t 12 0"/><path class="sk-tube" style="--d:1" d="M77 36 q 6 -5 12 0 t 12 0"/><path class="sk-tube" style="--d:2" d="M63 42 q 6 -4 12 0 t 12 0"/><path class="sk-tube" style="--d:3" d="M61 48 q 6 -5 12 0 t 12 0"/><path class="sk-tube" style="--d:4" d="M57 54 q 6 -6 12 0 t 12 0"/><path class="sk-tube" style="--d:5" d="M81 60 q 6 -7 12 0 t 12 0"/><path class="sk-wave" d="M132 30 q 6 16 0 32"/><path class="sk-wave" d="M144 30 q 6 16 0 32"/><path class="sk-wave" d="M156 30 q 6 16 0 32"/><text class="sk-axt" x="132" y="76">probe sonication</text></svg>
+          </div>
+          <div class="sk-t">
+            <div><span class="sk-k">Data and code</span><h3>Python for analysis</h3><p>NumPy, Pandas, Matplotlib and scikit-learn for cleaning, comparing and plotting runs.</p></div>
+            <div class="sk-code" aria-hidden="true"><div class="sk-ln" style="--d:0"><span class="sk-cm"># pre-specified comparison</span></div><div class="sk-ln" style="--d:1">df = pd.read_csv(<span class="sk-st">"runs.csv"</span>)</div><div class="sk-ln" style="--d:2">df.groupby(<span class="sk-st">"condition"</span>).od600.mean()</div><div class="sk-ln" style="--d:3"><span class="sk-kw">plot</span>(df, by=<span class="sk-st">"condition"</span>)</div></div>
+          </div>
+          <div class="sk-t sk-cl">
+            <div><span class="sk-k">Clinical</span><h3>Registered nurse</h3><p>RGN (Ghana); NCLEX-RN passed, Arizona licensure pending. Infection prevention and adverse-event escalation.</p></div>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 220 60" class="sk-viz sk-ecg"><path class="sk-draw" pathLength="1" d="M4 34 L60 34 L70 34 L76 22 L82 34 L92 34 L98 8 L106 52 L112 34 L130 34 L138 26 L146 34 L216 34"/></svg>
+          </div>
+          <div class="sk-t sk-also">
+            <span class="sk-k">Also</span>
+            <ul class="sk-chips"><li>Fluorescence and optical microscopy</li><li>SOP authoring</li><li>Surface conditioning protocols</li><li>GraphPad Prism</li><li>SPSS</li><li>Excel</li><li>Git and GitHub</li><li>HTML, CSS, JavaScript</li><li>EHR and laboratory information systems</li></ul>
           </div>
         </div>
       </section>
@@ -398,6 +396,7 @@
               rel="noopener noreferrer"
               >doi:10.1186/s12912-026-05590-z</a
             >
+            <span class="pub-avs" aria-hidden="true"><span class="pav" style="--i:0" title="E. A. Osei">EO</span><span class="pav" style="--i:1" title="E. Oti-Boadi">EO</span><span class="pav" style="--i:2" title="M. Quampah Wutoh">MQ</span><span class="pav" style="--i:3" title="E. O. Amoah">EA</span><span class="pav" style="--i:4" title="J. Oware">JO</span><span class="pav" style="--i:5" title="C. Afoakwa Acheampong">CA</span><span class="pav" style="--i:6" title="E. Fuafugo">EF</span><span class="pav me" style="--i:7" title="E. Opoku-Adjei (me)">EO</span><span class="pav-n">8 authors</span></span>
           </p>
           <p>
             Osei, E. A., Addasah, F., Oware, J., Ani-Amponsah, M., Acquah, A.,
@@ -411,6 +410,7 @@
               rel="noopener noreferrer"
               >doi:10.1016/j.gerinurse.2025.103524</a
             >
+            <span class="pub-avs" aria-hidden="true"><span class="pav" style="--i:0" title="E. A. Osei">EO</span><span class="pav" style="--i:1" title="F. Addasah">FA</span><span class="pav" style="--i:2" title="J. Oware">JO</span><span class="pav" style="--i:3" title="M. Ani-Amponsah">MA</span><span class="pav" style="--i:4" title="A. Acquah">AA</span><span class="pav" style="--i:5" title="E. O. Amoah">EA</span><span class="pav" style="--i:6" title="C. Afoakwa-Acheampong">CA</span><span class="pav me" style="--i:7" title="E. Opoku-Adjei (me)">EO</span><span class="pav-n">8 authors</span></span>
           </p>
 
           <h3 class="pub-group">Submitted</h3>
@@ -419,6 +419,7 @@
             Adegoke, S. C., &amp; LaJeunesse, D. Beads Adhesion Precipitation
             (BAP) Assay: a simple and rapid method to quantify microbe/surface
             adhesion. <em>Submitted to Current Protocols.</em>
+            <span class="pub-avs" aria-hidden="true"><span class="pav" style="--i:0" title="M. A. Karim">MK</span><span class="pav me" style="--i:1" title="E. Opoku-Adjei (me)">EO</span><span class="pav" style="--i:2" title="L. McLaughlin">LM</span><span class="pav" style="--i:3" title="S. C. Adegoke">SA</span><span class="pav" style="--i:4" title="D. LaJeunesse">DL</span><span class="pav-n">5 authors</span></span>
           </p>
 
           <p class="pub-links">
@@ -906,6 +907,6 @@
       <button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>
     </div>
     <script src="./script.js?v=11"></script>
-    <script src="./modern.js?v=14"></script>
+    <script src="./modern.js?v=17"></script>
   </body>
 </html>
