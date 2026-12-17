@@ -81,16 +81,7 @@ try { localStorage.removeItem("theme"); } catch (e) {}
 // ==========================
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (!prefersReducedMotion) {
-  window.addEventListener(
-    "scroll",
-    () => {
-      const hero = document.querySelector("#hero");
-      if (hero) hero.style.backgroundPositionY = `${window.scrollY * 0.5}px`;
-    },
-    { passive: true }
-  );
-}
+// (retired Dec 2026: the hero no longer has a background image)
 
 // ==========================
 // Typing Animation
@@ -123,10 +114,9 @@ function type() {
   }
   setTimeout(type, typingSpeed);
 }
-if (prefersReducedMotion) {
-  typingText.textContent = phrases[0];
-} else {
-  type();
+if (typingText) {
+  if (prefersReducedMotion) typingText.textContent = phrases[0];
+  else type();
 }
 
 // ==========================

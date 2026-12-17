@@ -26,7 +26,7 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 
 ## Features
 
-- **Hero animation:** an interactive canvas. Microbes drift and stick to your cursor like cells adhering to a surface, and clicking releases a new cluster.
+- **Hero:** the research question beside a microscope-style lens. Inside it, a mixed community of rods, curved and spiral cells, cocci, yeast and pseudohyphae swims and drifts; cells near the cursor attach and fluoresce green, and a click or tap lays down a conditioning film that draws cells in.
 - **Themes:** light and dark modes, with a glass-style design.
 - **Cards:** tilt and spotlight effects.
 - **Navigation:** a scroll progress bar and smooth navigation that highlights the active section.
@@ -46,9 +46,9 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 ```
 index.html        all page content
 styles.css        base styles and light/dark themes
-script.js         theme toggle, typing effect, navigation, scroll spy
+script.js         time-based theme, navigation, scroll spy, reveals
 modern.css        modern layer: hero, cards, timeline, gallery
-modern.js         microbe canvas, tilt cards, timeline, gallery lightbox
+modern.js         hero lens animation, tilt cards, timeline, gallery lightbox
 404.html          custom not-found page (root-relative paths)
 sitemap.xml
 robots.txt        points search engines to the sitemap

@@ -83,67 +83,96 @@
     });
   }
 
-  // ---------- Microbe hero ----------
-  // A live field that acts out adhesion. Rod-shaped bacteria swim by
-  // run-and-tumble with beating flagella; yeast cells, some budding, drift.
-  // The cursor is a surface: cells nearby are drawn in, attach reversibly,
-  // then irreversibly, stop swimming and fluoresce green like a GFP
-  // reporter. Attached cells knit together with a faint matrix, divide now
-  // and then, and later disperse. Click or tap to lay down a conditioning
-  // film that draws cells in for a few seconds.
-  const canvas = document.getElementById("microbeCanvas");
-  const hero = document.getElementById("hero");
-  if (!canvas || !hero) return;
-  const ctx = canvas.getContext("2d");
-  let W = 0, H = 0, dpr = 1, cells = [], films = [], running = true, last = 0;
-  const pointer = { x: -9999, y: -9999, active: false };
+  // ---------- Microscope lens (hero) ----------
+  // A mixed community acts out adhesion inside a round field. Rods, curved
+  // vibrios and spirilla swim by run-and-tumble; cocci, chains, yeast and
+  // pseudohyphae drift. The cursor is a surface: nearby cells are drawn in,
+  // attach, stop swimming and fluoresce green like a GFP reporter. Attached
+  // cells knit together with a faint matrix and rods divide now and then.
+  // Click or tap to lay down a conditioning film that draws cells in.
+  const cv = document.getElementById("lensCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const countEl = document.getElementById("lensCount");
+  const tip = document.getElementById("lensTip");
+  const S = 460, R = S / 2;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = S * dpr;
+  cv.height = S * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
   const SWIM = [[181, 201, 184], [134, 173, 154], [214, 163, 124]];
   const YEAST = [[217, 176, 140], [217, 228, 218]];
-  const GFP = [74, 222, 128];
-  const WHITE = [255, 255, 255];
-  const MAX = 80;
+  const COCCI = [[214, 163, 124], [181, 201, 184], [232, 195, 164]];
+  const GFP = [74, 222, 128], WHITE = [255, 255, 255];
+  const KINDS = ["rod", "rod", "rod", "vibrio", "spiro", "cocci", "strep", "yeast", "yeast", "hypha"];
+  const MOTILE = { rod: 1, vibrio: 1, spiro: 1 };
+  const MAX = 46, TARGET = 22;
+  let cells = [], films = [], last = 0, running = true;
+  const pointer = { x: 0, y: 0, active: false };
 
   const rand = (a, b) => a + Math.random() * (b - a);
-  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+  const pick = (a) => a[(Math.random() * a.length) | 0];
   const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
   const ease = (k) => k * k * (3 - 2 * k);
-  const size = (c) => (c.kind === "rod" ? c.len / 2 + c.r : c.rx);
+  const TAU = Math.PI * 2;
 
   const makeCell = (x, y, kind, z) => {
-    kind = kind || (Math.random() < 0.72 ? "rod" : "yeast");
-    z = z || pick([0.55, 0.75, 1, 1, 1]);
-    const rod = kind === "rod";
-    return {
-      kind, z,
-      x: x ?? rand(0, W), y: y ?? rand(0, H),
-      vx: 0, vy: 0, a: rand(0, Math.PI * 2),
-      len: rod ? rand(16, 26) * z : 0,
-      r: rod ? rand(4.2, 5.6) * z : 0,
-      rx: rod ? 0 : rand(8, 11.5) * z,
-      ry: rod ? 0 : rand(6.5, 8.5) * z,
-      bud: !rod && Math.random() < 0.45 ? rand(0.35, 0.6) : 0,
-      col: rod ? pick(SWIM) : pick(YEAST),
-      speed: rod ? rand(0.55, 1.1) * z : 0,
-      run: rand(40, 160), tumble: 0,
-      phase: rand(0, Math.PI * 2),
-      stuck: 0, age: 0,
-      alpha: 0.3 + 0.55 * z,
+    kind = kind || pick(KINDS);
+    z = z || pick([0.7, 0.85, 1, 1, 1]);
+    if (x == null) {
+      const t = rand(0, TAU), r = Math.sqrt(Math.random()) * (R - 34);
+      x = R + Math.cos(t) * r;
+      y = R + Math.sin(t) * r;
+    }
+    const c = {
+      kind, z, x, y, vx: 0, vy: 0, a: rand(0, TAU), phase: rand(0, TAU),
+      stuck: 0, age: 0, alpha: 0.35 + 0.55 * z, run: rand(40, 160), tumble: 0,
+      speed: 0, col: pick(SWIM),
     };
+    if (kind === "rod") Object.assign(c, { len: rand(16, 26) * z, r: rand(4.2, 5.6) * z, speed: rand(0.55, 1.1) * z });
+    if (kind === "vibrio") Object.assign(c, { len: rand(14, 20) * z, r: 3.6 * z, bend: rand(0.45, 0.75), speed: rand(0.8, 1.3) * z });
+    if (kind === "spiro") Object.assign(c, { len: rand(26, 38) * z, r: 1.5 * z, amp: 3.4 * z, waves: rand(2.5, 3.5), speed: rand(0.6, 1) * z });
+    if (kind === "cocci") {
+      // grape-like cluster
+      const cr = rand(3.6, 4.6) * z, n = 4 + ((Math.random() * 4) | 0), pts = [[0, 0]];
+      let tries = 0;
+      while (pts.length < n && tries++ < 200) {
+        const p = pick(pts), t = rand(0, TAU);
+        const q = [p[0] + Math.cos(t) * cr * 1.8, p[1] + Math.sin(t) * cr * 1.8];
+        if (pts.every((o) => Math.hypot(o[0] - q[0], o[1] - q[1]) > cr * 1.6)) pts.push(q);
+      }
+      Object.assign(c, { cr, pts, col: pick(COCCI), ext: Math.max(...pts.map((p) => Math.hypot(p[0], p[1]))) + cr });
+    }
+    if (kind === "strep") {
+      // short chain
+      const cr = rand(3.4, 4.2) * z, n = 3 + ((Math.random() * 4) | 0), pts = [];
+      for (let i = 0; i < n; i++) pts.push([(i - (n - 1) / 2) * cr * 1.9, Math.sin(i * 1.3) * cr * 0.5]);
+      Object.assign(c, { cr, pts, col: pick(COCCI), ext: n * cr });
+    }
+    if (kind === "yeast") Object.assign(c, { rx: rand(8, 11.5) * z, ry: rand(6.5, 8.5) * z, bud: Math.random() < 0.5 ? rand(0.35, 0.6) : 0, col: pick(YEAST) });
+    if (kind === "hypha") {
+      // pseudohypha: elongated cells joined end to end
+      const n = 2 + ((Math.random() * 2) | 0), segs = [];
+      let sx = 0, ang = 0;
+      for (let i = 0; i < n; i++) {
+        const rx = rand(9, 12) * z;
+        sx += rx;
+        segs.push({ x: sx, rx, ry: rand(3.8, 4.6) * z, ang });
+        sx += rx * 0.92;
+        ang += rand(-0.25, 0.25);
+      }
+      segs.forEach((s) => (s.x -= sx / 2));
+      Object.assign(c, { segs, col: pick(YEAST), ext: sx / 2 });
+    }
+    return c;
   };
-
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = hero.getBoundingClientRect();
-    W = r.width; H = r.height;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // sparse enough that the text stays readable: ~20 cells on a phone,
-    // ~40 on a laptop
-    const target = Math.round(Math.max(14, Math.min(40, (W * H) / 30000)));
-    while (cells.length < target) cells.push(makeCell());
-    if (cells.length > target * 1.6) cells.length = target;
-  };
+  const size = (c) =>
+    c.kind === "rod" || c.kind === "vibrio" ? c.len / 2 + c.r
+    : c.kind === "spiro" ? c.len / 2
+    : c.kind === "yeast" ? c.rx * (1 + c.bud)
+    : c.ext;
 
   // ---- behaviour ----
   const update = (c, f) => {
@@ -151,24 +180,20 @@
     const attract = (sx, sy, range, strength) => {
       const dx = sx - c.x, dy = sy - c.y, d = Math.hypot(dx, dy) || 1;
       if (d > range) return;
-      // drawn in from afar, but held off the exact point so cells spread out
-      const k = d > 22 ? (1 - d / range) * strength : -0.04;
+      const k = d > 18 ? (1 - d / range) * strength : -0.04;
       c.vx += (dx / d) * k * f;
       c.vy += (dy / d) * k * f;
       if (d < range * 0.34) contact = Math.max(contact, 1 - d / (range * 0.34));
     };
-    if (c.z >= 0.72) {
-      if (pointer.active) attract(pointer.x, pointer.y, 170, 0.05);
-      for (const fl of films) attract(fl.x, fl.y, 150, 0.06 * fl.life);
+    if (c.z >= 0.8) {
+      if (pointer.active) attract(pointer.x, pointer.y, 130, 0.05);
+      for (const fl of films) attract(fl.x, fl.y, 125, 0.06 * fl.life);
     }
-
-    // reversible attachment builds with contact; once near-irreversible
-    // the cell lingers for several seconds, then lets go and disperses
     if (contact > 0) c.stuck = Math.min(1, c.stuck + 0.012 * f * (0.5 + contact));
     else c.stuck = Math.max(0, c.stuck - (c.stuck > 0.85 ? 0.00028 : 0.01) * f);
-    const hold = c.stuck;
+    const hold = c.stuck, mot = MOTILE[c.kind];
 
-    if (c.kind === "rod" && hold < 0.5) {
+    if (mot && hold < 0.5) {
       if (c.tumble > 0) {
         c.tumble -= f;
         c.a += rand(-0.35, 0.35) * f;
@@ -176,53 +201,58 @@
         c.tumble = rand(8, 18);
         c.run = rand(60, 200);
       }
-      const thrust = (c.tumble > 0 ? 0.15 : 1) * (1 - hold * 2) * c.speed * 0.06 * f;
-      c.vx += Math.cos(c.a) * thrust;
-      c.vy += Math.sin(c.a) * thrust;
+      const th = (c.tumble > 0 ? 0.15 : 1) * (1 - hold * 2) * c.speed * 0.06 * f;
+      c.vx += Math.cos(c.a) * th;
+      c.vy += Math.sin(c.a) * th;
     }
-    const jig = (c.kind === "rod" ? 0.03 : 0.02) * (1 - hold) * f;
+    const jig = (mot ? 0.03 : 0.022) * (1 - hold) * f;
     c.vx += rand(-jig, jig);
     c.vy += rand(-jig, jig);
+    if (!mot) c.a += rand(-0.004, 0.004) * f * (1 - hold);
     const damp = Math.pow(0.94 - hold * 0.25, f);
-    c.vx *= damp; c.vy *= damp;
-
-    // swimmers turn toward the way they are moving
-    if (c.kind === "rod" && hold < 0.5 && c.tumble <= 0 && Math.hypot(c.vx, c.vy) > 0.15) {
+    c.vx *= damp;
+    c.vy *= damp;
+    if (mot && hold < 0.5 && c.tumble <= 0 && Math.hypot(c.vx, c.vy) > 0.15) {
       let d = Math.atan2(c.vy, c.vx) - c.a;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       c.a += d * 0.08 * f;
     }
     c.x += c.vx * f;
     c.y += c.vy * f;
-    c.phase += 0.28 * (1 - hold) * f;
+    c.phase += (c.kind === "spiro" ? 0.45 : 0.28) * (1 - hold) * f;
 
-    const m = 40;
-    if (c.x < -m) c.x = W + m; else if (c.x > W + m) c.x = -m;
-    if (c.y < -m) c.y = H + m; else if (c.y > H + m) c.y = -m;
+    // the lens is a closed field: cells bounce off the rim and swim back in
+    const dx = c.x - R, dy = c.y - R, d = Math.hypot(dx, dy) || 1, lim = R - 10 - size(c) * 0.6;
+    if (d > lim) {
+      const nx = dx / d, ny = dy / d;
+      c.x = R + nx * lim;
+      c.y = R + ny * lim;
+      const vn = c.vx * nx + c.vy * ny;
+      if (vn > 0) { c.vx -= 2 * vn * nx; c.vy -= 2 * vn * ny; }
+      if (mot) c.a = Math.atan2(-ny, -nx) + rand(-0.8, 0.8);
+    }
 
     // firmly attached rods occasionally divide, growing the microcolony
     if (c.stuck > 0.97) {
       c.age += f;
       if (c.kind === "rod" && c.age > 240 && cells.length < MAX && Math.random() < 0.004 * f) {
         c.age = 0;
-        const d = makeCell(c.x + Math.cos(c.a) * c.len, c.y + Math.sin(c.a) * c.len, "rod", c.z);
-        Object.assign(d, { a: c.a + rand(-0.3, 0.3), col: c.col, len: c.len, r: c.r, stuck: 0.9 });
-        cells.push(d);
+        const k = makeCell(c.x + Math.cos(c.a) * c.len, c.y + Math.sin(c.a) * c.len, "rod", c.z);
+        Object.assign(k, { a: c.a + rand(-0.3, 0.3), col: c.col, len: c.len, r: c.r, stuck: 0.9 });
+        cells.push(k);
       }
     } else c.age = 0;
   };
 
-  // attached cells keep a little space between them
-  const separate = (stuckCells) => {
-    for (let i = 0; i < stuckCells.length; i++) {
-      for (let j = i + 1; j < stuckCells.length; j++) {
-        const a = stuckCells[i], b = stuckCells[j];
-        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+  const separate = (st) => {
+    for (let i = 0; i < st.length; i++) {
+      for (let j = i + 1; j < st.length; j++) {
+        const a = st[i], b = st[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
         const min = (size(a) + size(b)) * 0.62;
         if (d < min) {
-          const push = (min - d) * 0.08;
-          a.x -= (dx / d) * push; a.y -= (dy / d) * push;
-          b.x += (dx / d) * push; b.y += (dy / d) * push;
+          const p = (min - d) * 0.08;
+          a.x -= (dx / d) * p; a.y -= (dy / d) * p;
+          b.x += (dx / d) * p; b.y += (dy / d) * p;
         }
       }
     }
@@ -238,46 +268,52 @@
     ctx.arc(-l, 0, r, Math.PI / 2, -Math.PI / 2);
     ctx.closePath();
   };
+  const flagellum = (x0, y0, z, phase, col, a, side, n = 10) => {
+    ctx.strokeStyle = rgba(col, a);
+    ctx.lineWidth = Math.max(0.6, 0.9 * z);
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    for (let s = 1; s <= n; s++) {
+      ctx.lineTo(x0 - s * 2.5 * z, y0 + Math.sin(phase - s * 0.85 + side) * 2.3 * z * (0.35 + s / 10));
+    }
+    ctx.stroke();
+  };
+  const sphere = (x, y, r, col, rim, alpha) => {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, TAU);
+    ctx.fillStyle = rgba(col, alpha * 0.5);
+    ctx.fill();
+    ctx.strokeStyle = rgba(rim, alpha * 0.9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, TAU);
+    ctx.fillStyle = rgba(mix(col, WHITE, 0.6), alpha * 0.35);
+    ctx.fill();
+  };
 
   const drawCell = (c) => {
     const g = ease(Math.max(0, (c.stuck - 0.35) / 0.65));
     const col = mix(c.col, GFP, g);
     const alpha = Math.min(1, c.alpha + g * 0.25);
     const rim = mix(col, WHITE, 0.4);
-
     if (g > 0.02) {
-      const R = size(c) * 2.6;
-      const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, R);
-      glow.addColorStop(0, rgba(GFP, 0.32 * g));
-      glow.addColorStop(1, rgba(GFP, 0));
-      ctx.fillStyle = glow;
+      const Rg = size(c) * 2.4, gr = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Rg);
+      gr.addColorStop(0, rgba(GFP, 0.32 * g));
+      gr.addColorStop(1, rgba(GFP, 0));
+      ctx.fillStyle = gr;
       ctx.beginPath();
-      ctx.arc(c.x, c.y, R, 0, Math.PI * 2);
+      ctx.arc(c.x, c.y, Rg, 0, TAU);
       ctx.fill();
     }
-
     ctx.save();
     ctx.translate(c.x, c.y);
     ctx.rotate(c.a);
     ctx.lineWidth = Math.max(0.7, 1.1 * c.z);
+    const beat = 1 - c.stuck;
 
     if (c.kind === "rod") {
       const l = c.len / 2, r = c.r;
-      const beat = 1 - c.stuck;
-      if (beat > 0.05) {
-        ctx.strokeStyle = rgba(col, 0.38 * alpha * beat);
-        ctx.lineWidth = Math.max(0.6, 0.9 * c.z);
-        for (const side of [-1, 1]) {
-          ctx.beginPath();
-          const x0 = -l - r * 0.7, y0 = side * r * 0.3;
-          ctx.moveTo(x0, y0);
-          for (let s = 1; s <= 10; s++) {
-            const amp = 2.3 * c.z * (0.35 + s / 10);
-            ctx.lineTo(x0 - s * 2.5 * c.z, y0 + Math.sin(c.phase - s * 0.85 + side) * amp);
-          }
-          ctx.stroke();
-        }
-      }
+      if (beat > 0.05) for (const s of [-1, 1]) flagellum(-l - r * 0.7, s * r * 0.3, c.z, c.phase, col, 0.38 * alpha * beat, s);
       capsule(l, r);
       ctx.fillStyle = rgba(col, alpha * 0.5);
       ctx.fill();
@@ -286,41 +322,92 @@
       ctx.stroke();
       ctx.fillStyle = rgba(mix(col, WHITE, 0.55), alpha * 0.4);
       ctx.beginPath();
-      ctx.ellipse(0, 0, l * 0.75, r * 0.36, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, l * 0.75, r * 0.36, 0, 0, TAU);
       ctx.fill();
-    } else {
+    } else if (c.kind === "vibrio") {
+      const l = c.len / 2, b = c.bend * l;
+      if (beat > 0.05) flagellum(-l - c.r * 0.6, b * 0.25, c.z, c.phase, col, 0.45 * alpha * beat, 0, 12);
+      ctx.lineCap = "round";
+      const curve = () => { ctx.beginPath(); ctx.moveTo(-l, 0); ctx.quadraticCurveTo(0, -b, l, 0); };
+      curve(); ctx.strokeStyle = rgba(rim, alpha * 0.9); ctx.lineWidth = c.r * 2 + 2; ctx.stroke();
+      curve(); ctx.strokeStyle = rgba(mix(col, [20, 26, 23], 0.25), alpha * 0.95); ctx.lineWidth = c.r * 2 - 0.6; ctx.stroke();
+      curve(); ctx.strokeStyle = rgba(mix(col, WHITE, 0.55), alpha * 0.4); ctx.lineWidth = c.r * 0.7; ctx.stroke();
+    } else if (c.kind === "spiro") {
+      const l = c.len / 2;
+      const path = () => {
+        ctx.beginPath();
+        for (let x = -l; x <= l; x += 1) {
+          const y = Math.sin(((x + l) / c.len) * c.waves * TAU - c.phase) * c.amp;
+          if (x === -l) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+      };
+      ctx.lineCap = "round";
+      path(); ctx.strokeStyle = rgba(rim, alpha * 0.9); ctx.lineWidth = c.r * 2 + 1.6; ctx.stroke();
+      path(); ctx.strokeStyle = rgba(col, alpha * 0.9); ctx.lineWidth = c.r * 2 - 0.4; ctx.stroke();
+      if (beat > 0.05) {
+        ctx.strokeStyle = rgba(col, 0.4 * alpha * beat);
+        ctx.lineWidth = 0.8;
+        for (const s of [-1, 1]) {
+          const y0 = Math.sin(s > 0 ? c.waves * TAU - c.phase : -c.phase) * c.amp;
+          for (const t of [-0.5, 0, 0.5]) {
+            ctx.beginPath();
+            ctx.moveTo(s * l, y0);
+            ctx.lineTo(s * (l + 6 * c.z), t * 4 * c.z + Math.sin(c.phase * 1.3 + t) * 1.5);
+            ctx.stroke();
+          }
+        }
+      }
+    } else if (c.kind === "cocci" || c.kind === "strep") {
+      for (const p of c.pts) sphere(p[0], p[1], c.cr, col, rim, alpha);
+    } else if (c.kind === "yeast") {
       const { rx, ry } = c;
       if (c.bud) {
-        const bx = rx * 0.95, br = rx * c.bud;
+        const br = rx * c.bud;
         ctx.beginPath();
-        ctx.ellipse(bx + br * 0.6, 0, br, br * 0.85, 0, 0, Math.PI * 2);
+        ctx.ellipse(rx * 0.95 + br * 0.6, 0, br, br * 0.85, 0, 0, TAU);
         ctx.fillStyle = rgba(col, alpha * 0.45);
         ctx.fill();
         ctx.strokeStyle = rgba(rim, alpha * 0.8);
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, rx, ry, 0, 0, TAU);
       ctx.fillStyle = rgba(col, alpha * 0.45);
       ctx.fill();
       ctx.strokeStyle = rgba(rim, alpha * 0.9);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(-rx * 0.25, -ry * 0.15, ry * 0.42, 0, Math.PI * 2);
+      ctx.arc(-rx * 0.25, -ry * 0.15, ry * 0.42, 0, TAU);
       ctx.fillStyle = rgba(mix(col, WHITE, 0.6), alpha * 0.3);
       ctx.fill();
+    } else if (c.kind === "hypha") {
+      for (const s of c.segs) {
+        ctx.save();
+        ctx.translate(s.x, 0);
+        ctx.rotate(s.ang);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, s.rx, s.ry, 0, 0, TAU);
+        ctx.fillStyle = rgba(col, alpha * 0.45);
+        ctx.fill();
+        ctx.strokeStyle = rgba(rim, alpha * 0.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, -s.ry * 0.2, s.rx * 0.6, s.ry * 0.3, 0, 0, TAU);
+        ctx.fillStyle = rgba(mix(col, WHITE, 0.6), alpha * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
     }
     ctx.restore();
   };
 
   // extracellular matrix: soft strands binding neighbouring attached cells
-  const drawMatrix = (stuckCells) => {
+  const drawMatrix = (st) => {
     ctx.lineCap = "round";
-    for (let i = 0; i < stuckCells.length; i++) {
-      for (let j = i + 1; j < stuckCells.length; j++) {
-        const a = stuckCells[i], b = stuckCells[j];
-        const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-        const reach = 52 * Math.max(a.z, b.z);
+    for (let i = 0; i < st.length; i++) {
+      for (let j = i + 1; j < st.length; j++) {
+        const a = st[i], b = st[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        const reach = 48 * Math.max(a.z, b.z);
         if (d2 > reach * reach) continue;
         const k = Math.min(a.stuck, b.stuck) * (1 - Math.sqrt(d2) / reach);
         ctx.strokeStyle = rgba(GFP, 0.12 * k);
@@ -332,49 +419,52 @@
       }
     }
   };
-
   const drawFilms = (f) => {
     films = films.filter((fl) => (fl.life -= 0.0028 * f) > 0);
     for (const fl of films) {
       fl.grow = Math.min(1, fl.grow + 0.05 * f);
-      const R = 70 * ease(fl.grow);
-      const fill = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, R);
-      fill.addColorStop(0, rgba([167, 196, 181], 0.12 * fl.life));
-      fill.addColorStop(1, rgba([167, 196, 181], 0));
-      ctx.fillStyle = fill;
+      const Rf = 56 * ease(fl.grow), g = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, Rf);
+      g.addColorStop(0, rgba([214, 163, 124], 0.16 * fl.life));
+      g.addColorStop(1, rgba([214, 163, 124], 0));
+      ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(fl.x, fl.y, R, 0, Math.PI * 2);
+      ctx.arc(fl.x, fl.y, Rf, 0, TAU);
       ctx.fill();
-      ctx.strokeStyle = rgba([167, 196, 181], 0.35 * fl.life * (1 - fl.grow * 0.5));
+      ctx.strokeStyle = rgba([214, 163, 124], 0.45 * fl.life * (1 - fl.grow * 0.5));
       ctx.lineWidth = 1.2;
       ctx.setLineDash([3, 5]);
       ctx.beginPath();
-      ctx.arc(fl.x, fl.y, R, 0, Math.PI * 2);
+      ctx.arc(fl.x, fl.y, Rf, 0, TAU);
       ctx.stroke();
       ctx.setLineDash([]);
     }
   };
-
   const drawSurface = () => {
     if (!pointer.active) return;
-    const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 60);
-    g.addColorStop(0, "rgba(255,255,255,0.07)");
+    const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 46);
+    g.addColorStop(0, "rgba(255,255,255,0.08)");
     g.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(pointer.x, pointer.y, 60, 0, Math.PI * 2);
+    ctx.arc(pointer.x, pointer.y, 46, 0, TAU);
     ctx.fill();
   };
 
   const render = (f = 0) => {
-    ctx.clearRect(0, 0, W, H);
+    const st = cells.filter((c) => c.stuck > 0.3);
+    ctx.clearRect(0, 0, S, S);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(R, R, R, 0, TAU);
+    ctx.clip();
     cells.sort((a, b) => a.z - b.z);
     drawFilms(f);
     drawSurface();
-    drawMatrix(cells.filter((c) => c.stuck > 0.3));
+    drawMatrix(st);
     for (const c of cells) drawCell(c);
+    ctx.restore();
+    if (countEl) countEl.textContent = cells.filter((c) => c.stuck > 0.85).length;
   };
-
   const step = (now) => {
     const f = last ? Math.min(3, (now - last) / 16.67) : 1;
     last = now;
@@ -384,77 +474,56 @@
     if (running) requestAnimationFrame(step);
   };
 
+  // ---- input: the canvas is scaled by CSS, so map to its 460px field ----
   const local = (e) => {
-    const r = hero.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+    const r = cv.getBoundingClientRect(), k = S / r.width;
+    return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k };
   };
-  hero.addEventListener("pointermove", (e) => {
-    Object.assign(pointer, local(e), { active: true });
+  const inLens = (p) => Math.hypot(p.x - R, p.y - R) < R;
+  cv.addEventListener("pointermove", (e) => {
+    const p = local(e);
+    Object.assign(pointer, p, { active: inLens(p) });
   });
-  hero.addEventListener("pointerleave", () => (pointer.active = false));
-  hero.addEventListener("pointerup", (e) => {
+  cv.addEventListener("pointerleave", () => (pointer.active = false));
+  cv.addEventListener("pointerup", (e) => {
     if (e.pointerType !== "mouse") pointer.active = false;
   });
-  hero.addEventListener("click", (e) => {
-    if (e.target.closest("a, button")) return;
+  cv.addEventListener("click", (e) => {
     const p = local(e);
+    if (!inLens(p)) return;
     films.push({ x: p.x, y: p.y, life: 1, grow: 0 });
     if (films.length > 4) films.shift();
-    // a few swimmers arrive with the film
-    for (let i = 0; i < 4 && cells.length < MAX; i++) {
-      const ang = rand(0, Math.PI * 2);
-      const c = makeCell(p.x + Math.cos(ang) * 140, p.y + Math.sin(ang) * 140, "rod", 1);
-      c.a = ang + Math.PI;
+    // a few swimmers arrive with the film, from inside the rim
+    for (let i = 0; i < 3 && cells.length < MAX; i++) {
+      const t = rand(0, TAU), dist = Math.min(110, R - 30 - Math.hypot(p.x - R, p.y - R) * 0.2);
+      let x = p.x + Math.cos(t) * dist, y = p.y + Math.sin(t) * dist;
+      const dd = Math.hypot(x - R, y - R);
+      if (dd > R - 30) { x = R + ((x - R) * (R - 30)) / dd; y = R + ((y - R) * (R - 30)) / dd; }
+      const c = makeCell(x, y, pick(["rod", "rod", "vibrio", "spiro"]), 1);
+      c.a = Math.atan2(p.y - y, p.x - x);
       cells.push(c);
     }
+    if (tip) tip.classList.add("is-done");
   });
-
-  const hint = document.getElementById("heroHint");
-  if (hint) {
-    const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-    if (touch) {
-      hint.querySelector(".hint-text").textContent =
-        "Tap the field to condition the surface: cells swim in, stick and glow.";
-    }
-    let explored = 0, lastMove = 0, done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      setTimeout(() => hint.classList.add("is-done"), 1800);
-    };
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const now = performance.now();
-      if (lastMove && now - lastMove < 100) explored += now - lastMove;
-      lastMove = now;
-      if (explored > 3000) finish();
-    });
-    hero.addEventListener("click", (e) => {
-      if (!e.target.closest("a, button")) finish();
-    });
+  if (tip && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+    tip.textContent = "Tap the lens to condition the surface";
   }
 
-  window.addEventListener("resize", () => {
-    resize();
-    if (!running) render();
-  });
-  resize();
+  for (let i = 0; i < TARGET; i++) cells.push(makeCell());
 
   if (reduceMotion) {
-    if (hint) hint.hidden = true;
-    // a still frame: two settled microcolonies among free cells
+    // a still frame: one settled microcolony among free cells
     running = false;
-    [[0.22, 0.3], [0.8, 0.68]].forEach(([fx, fy]) => {
-      for (let i = 0; i < 7; i++) {
-        const c = cells[(Math.random() * cells.length) | 0];
-        Object.assign(c, { x: W * fx + rand(-34, 34), y: H * fy + rand(-26, 26), z: 1, stuck: 1 });
-      }
-    });
+    for (let i = 0; i < 7; i++) {
+      const c = cells[i];
+      Object.assign(c, { x: R * 0.7 + rand(-30, 30), y: R * 1.1 + rand(-24, 24), z: 1, stuck: 1 });
+    }
     separate(cells.filter((c) => c.stuck > 0.3));
     render();
+    if (tip) tip.hidden = true;
     return;
   }
-  // pause when the hero is off screen
+  // pause when the lens is off screen
   new IntersectionObserver(([en]) => {
     const was = running;
     running = en.isIntersecting;
@@ -462,7 +531,7 @@
       last = 0;
       requestAnimationFrame(step);
     }
-  }).observe(hero);
+  }).observe(cv);
   requestAnimationFrame(step);
 })();
 

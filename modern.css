@@ -2550,9 +2550,11 @@ footer.site-footer {
   #hero .hq-title { font-size: clamp(2.6rem, 7vw, 3.7rem); }
   .hq-lens { justify-self: center; width: min(420px, 78vw); margin-bottom: 2rem; }
   .hq-meta { grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem; }
-  .hq-cta-main { grid-column: 1 / -1; }
+  /* buttons move up under the headline so they show without scrolling */
+  .hq-cta-top { display: flex; margin-top: 1.6rem; }
+  .hq-cta-main { display: none; }
 }
-/* phones: buttons move up under the headline */
+/* phones */
 @media (max-width: 600px) {
   .hq-wrap { padding: 2.4rem 1.25rem 2.5rem; row-gap: 2rem; }
   .hq-lab span { font-size: 0.72rem; }
@@ -2560,13 +2562,122 @@ footer.site-footer {
   .hq-lab img { width: 40px; height: 40px; }
   #hero .hq-title { font-size: 2.45rem; line-height: 1.08; margin-top: 1.1rem; }
   .hq-by { font-size: 0.98rem; margin-top: 1rem; }
-  .hq-cta-top { display: flex; margin-top: 1.4rem; }
+  .hq-cta-top { margin-top: 1.4rem; }
   .hq-cta-top .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
-  .hq-cta-main { display: none; }
   .hq-lens { width: min(300px, 80vw); margin-top: 0.8rem; }
   .hq-tip { left: 50%; top: -18px; transform: translateX(-50%); white-space: nowrap; }
   .hq-count { left: -4px; bottom: -2px; }
   .hq-lens figcaption { bottom: -2.2rem; font-size: 0.74rem; }
   .hq-meta { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
   .hq-meta > div:nth-child(3) { grid-column: 1 / -1; }
+}
+.hq-tip { transition: opacity 0.6s ease 1.2s; }
+.hq-tip.is-done { opacity: 0; }
+
+/* Hero legibility + seamless header (Dec 2026) */
+.hq-lab span { color: #2f5546; font-weight: 700; }
+.hq-lab small { color: #3d4a43; font-size: 0.85rem; }
+.hq-by { color: #3d4a43; }
+.hq-by b { color: #121714; }
+#hero .hq-title { color: #121714; }
+.hq-meta { border-top-color: rgba(18, 23, 20, 0.14); }
+.hq-meta small { color: #2f5546; font-weight: 700; font-size: 0.74rem; }
+.hq-meta p { color: #1c2420; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.hq-tip { color: #2f3a34; background: #fbfaf6; border-color: rgba(18, 23, 20, 0.14); }
+.hq-count { color: #3d4a43; }
+.hq-lens figcaption { color: #4a5750; }
+[data-theme="dark"] .hq-lab span { color: #b9d3c5; }
+[data-theme="dark"] .hq-lab small,
+[data-theme="dark"] .hq-by { color: #d0d9d3; }
+[data-theme="dark"] .hq-by b,
+[data-theme="dark"] #hero .hq-title { color: #f3f5f1; }
+[data-theme="dark"] .hq-meta { border-top-color: rgba(238, 242, 238, 0.14); }
+[data-theme="dark"] .hq-meta small { color: #b9d3c5; }
+[data-theme="dark"] .hq-meta p { color: #eef2ee; }
+[data-theme="dark"] .hq-tip { color: #e3e9e5; background: #1c2420; border-color: rgba(238, 242, 238, 0.16); }
+[data-theme="dark"] .hq-count,
+[data-theme="dark"] .hq-lens figcaption { color: #c3ccc6; }
+
+/* At the top of the page the header sits on the hero with no band of its
+   own; it turns into the dark bar once you scroll (header-scrolled). */
+header.glass:not(.header-scrolled):not(.nav-open) {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-theme="dark"] #hero.hq { background: transparent !important; }
+[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 640px at 76% 30%, rgba(95, 141, 122, 0.12), transparent 70%),
+    radial-gradient(1200px 600px at 10% -10%, rgba(95, 141, 122, 0.08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+header.glass:not(.header-scrolled) .brand p { color: #3d4a43 !important; }
+[data-theme="dark"] header.glass:not(.header-scrolled) .brand p { color: #c3ccc6 !important; }
+/* menu button matches the transparent header */
+.nav-toggle { background: rgba(18, 23, 20, 0.05); border-color: rgba(18, 23, 20, 0.1); }
+[data-theme="dark"] .nav-toggle,
+.header-scrolled .nav-toggle { background: rgba(238, 242, 238, 0.08); border-color: rgba(238, 242, 238, 0.16); }
+[data-theme="dark"] .nav-toggle span,
+.header-scrolled .nav-toggle span { background: #eef2ee; }
+/* At the top the hero carries the name and tagline, so the header shows
+   only the menu; the name fades into the header bar once you scroll. */
+header .brand { transition: opacity 0.35s ease; }
+header.glass:not(.header-scrolled):not(.nav-open) .brand { opacity: 0; pointer-events: none; }
+
+/* =========================================================
+   Header at the top of the page, matching the hero mock-up:
+   a short "E. Opoku-Adjei" mark on the left and plain text
+   links on the right, all sitting on the hero background.
+   Scrolling brings back the dark bar with the full name.
+   ========================================================= */
+header .brand h1 .bn-short { display: none; }
+header.glass:not(.header-scrolled):not(.nav-open) .brand { opacity: 1; pointer-events: auto; }
+header.glass:not(.header-scrolled):not(.nav-open) .brand h1 .bn-full { display: none; }
+header.glass:not(.header-scrolled):not(.nav-open) .brand h1 .bn-short { display: inline; }
+header.glass:not(.header-scrolled):not(.nav-open) .brand h1 {
+  background: none !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: 1.02rem !important;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+}
+header.glass:not(.header-scrolled):not(.nav-open) .brand p { display: none; }
+@media (min-width: 769px) {
+  header.glass:not(.header-scrolled) nav {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  header.glass:not(.header-scrolled) .nav-link,
+  header.glass:not(.header-scrolled) .nav-cta {
+    background: transparent !important;
+    color: var(--text) !important;
+    font-weight: 500;
+    opacity: 0.78;
+    box-shadow: none !important;
+  }
+  header.glass:not(.header-scrolled) .nav-link:hover,
+  header.glass:not(.header-scrolled) .nav-link.active { opacity: 1; }
+}
+
+/* hero buttons: solid sage like the mock-up */
+#hero .btn:not(.btn-outline) {
+  background: #5f8d7a;
+  background-size: auto;
+  box-shadow: 0 10px 24px -10px rgba(95, 141, 122, 0.8);
+}
+#hero .btn:not(.btn-outline):hover { background: #3f6b5a; }
+
+/* lens a touch larger on wide screens, as in the mock-up */
+@media (min-width: 1281px) {
+  .hq-wrap { grid-template-columns: minmax(0, 1fr) 460px; }
+  .hq-lens { width: 460px; }
 }
