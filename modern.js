@@ -97,8 +97,8 @@
   const ctx = canvas.getContext("2d");
   let W = 0, H = 0, dpr = 1, cells = [], films = [], running = true, last = 0;
   const pointer = { x: -9999, y: -9999, active: false };
-  const SWIM = [[56, 189, 248], [45, 212, 191], [129, 140, 248]];
-  const YEAST = [[167, 139, 250], [147, 197, 253]];
+  const SWIM = [[181, 201, 184], [134, 173, 154], [214, 163, 124]];
+  const YEAST = [[217, 176, 140], [217, 228, 218]];
   const GFP = [74, 222, 128];
   const WHITE = [255, 255, 255];
   const MAX = 80;
@@ -339,13 +339,13 @@
       fl.grow = Math.min(1, fl.grow + 0.05 * f);
       const R = 70 * ease(fl.grow);
       const fill = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, R);
-      fill.addColorStop(0, rgba([94, 234, 212], 0.12 * fl.life));
-      fill.addColorStop(1, rgba([94, 234, 212], 0));
+      fill.addColorStop(0, rgba([167, 196, 181], 0.12 * fl.life));
+      fill.addColorStop(1, rgba([167, 196, 181], 0));
       ctx.fillStyle = fill;
       ctx.beginPath();
       ctx.arc(fl.x, fl.y, R, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = rgba([94, 234, 212], 0.35 * fl.life * (1 - fl.grow * 0.5));
+      ctx.strokeStyle = rgba([167, 196, 181], 0.35 * fl.life * (1 - fl.grow * 0.5));
       ctx.lineWidth = 1.2;
       ctx.setLineDash([3, 5]);
       ctx.beginPath();

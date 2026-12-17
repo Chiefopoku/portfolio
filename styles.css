@@ -282,7 +282,7 @@ header.nav-open .nav-toggle span:nth-child(3) {
 #hero {
   position: relative;
   min-height: 90vh;
-  background: linear-gradient(rgba(9, 17, 34, 0.75), rgba(9, 17, 34, 0.65)),
+  background: linear-gradient(rgba(18, 24, 21, 0.75), rgba(18, 24, 21, 0.65)),
     url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80")
       center/cover no-repeat fixed;
   display: flex;
@@ -315,7 +315,7 @@ header.nav-open .nav-toggle span:nth-child(3) {
   object-fit: cover;
   margin-bottom: 1rem;
   border: 3px solid var(--primary);
-  box-shadow: 0 0 25px rgba(0, 255, 200, 0.4);
+  box-shadow: 0 0 25px rgba(167, 196, 181, 0.4);
 }
 
 .hero-content h2 {
@@ -771,7 +771,7 @@ main > section {
 .project-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 20, 0.9);
+  background: rgba(17, 22, 19, 0.9);
   color: #f5f0e6;
   padding: 1.8rem;
   display: flex;
@@ -861,7 +861,7 @@ main > section {
 
 .copy-email-btn:hover,
 .copy-email-btn:focus-visible {
-  background: rgba(0, 191, 166, 0.1);
+  background: rgba(95, 141, 122, 0.1);
 }
 
 .contact-status {
@@ -1029,7 +1029,7 @@ footer p {
   position: absolute;
   inset: 5px;
   border-radius: 50%;
-  background: linear-gradient(120deg, #14b8a6 0%, #0ea5e9 55%, #6366f1 100%);
+  background: linear-gradient(120deg, #5f8d7a 0%, #8aa48f 55%, #c08457 100%);
   transform: scale(0.2);
   opacity: 0;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
@@ -1065,7 +1065,7 @@ footer p {
 .back-to-top:hover,
 .back-to-top:focus-visible {
   color: #fff;
-  box-shadow: 0 14px 34px rgba(14, 165, 233, 0.35);
+  box-shadow: 0 14px 34px rgba(138, 164, 143, 0.35);
 }
 .back-to-top:hover::before,
 .back-to-top:focus-visible::before {

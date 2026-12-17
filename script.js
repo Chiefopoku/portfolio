@@ -57,38 +57,24 @@ window.addEventListener("resize", () => {
 });
 
 // ==========================
-// Dark/Light Mode with Storage
+// Theme: follows the time of day
 // ==========================
-const themeToggle = document.getElementById("themeToggle");
+// Dark from 7 pm to 7 am in the visitor's local time, or whenever their
+// device is set to dark mode. Re-checked every minute, so a page left open
+// across 7 pm or 7 am switches on its own. (Set first in <head>, no flash.)
 const root = document.documentElement;
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-// The theme itself is applied in <head> before first paint; this keeps the
-// icon in sync and lets the device setting apply until the visitor chooses.
-const syncThemeIcon = () => {
-  const dark = root.dataset.theme === "dark";
-  themeToggle.innerHTML = `<i class="fas fa-${dark ? "sun" : "moon"}" aria-hidden="true"></i>`;
-  themeToggle.setAttribute("aria-pressed", String(dark));
-};
-const savedTheme = () => {
-  try { return localStorage.getItem("theme"); } catch (e) { return null; }
-};
-syncThemeIcon();
-
-darkQuery.addEventListener?.("change", (e) => {
-  if (savedTheme()) return;
-  if (e.matches) root.dataset.theme = "dark";
+const applyTheme = () => {
+  const h = new Date().getHours();
+  const dark = h >= 19 || h < 7 || darkQuery.matches;
+  if (dark) root.dataset.theme = "dark";
   else delete root.dataset.theme;
-  syncThemeIcon();
-});
-
-themeToggle.addEventListener("click", () => {
-  const goDark = root.dataset.theme !== "dark";
-  if (goDark) root.dataset.theme = "dark";
-  else delete root.dataset.theme;
-  try { localStorage.setItem("theme", goDark ? "dark" : "light"); } catch (e) {}
-  syncThemeIcon();
-});
+};
+applyTheme();
+darkQuery.addEventListener?.("change", applyTheme);
+setInterval(applyTheme, 60000);
+// Clear any choice saved by the old toggle button.
+try { localStorage.removeItem("theme"); } catch (e) {}
 
 // ==========================
 // Parallax Hero Image Effect
@@ -272,9 +258,9 @@ backToTop.innerHTML = `
   <svg class="btt-ring" viewBox="0 0 52 52" aria-hidden="true">
     <defs>
       <linearGradient id="bttGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#14b8a6" />
-        <stop offset="55%" stop-color="#0ea5e9" />
-        <stop offset="100%" stop-color="#6366f1" />
+        <stop offset="0%" stop-color="#5f8d7a" />
+        <stop offset="55%" stop-color="#8aa48f" />
+        <stop offset="100%" stop-color="#c08457" />
       </linearGradient>
     </defs>
     <circle class="btt-track" cx="26" cy="26" r="23" />

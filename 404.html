@@ -5,28 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found | Emmanuel Opoku-Adjei</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#111613" />
     <!-- Root-relative paths: GitHub Pages serves this file at any missing URL depth. -->
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <script>
+      (function () {
+        var h = new Date().getHours();
+        if (h >= 19 || h < 7 || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2" />
     <style>
       :root {
-        --primary: #0d9488;
+        --primary: #3f6b5a;
         --text: #0f172a;
         --muted: #475569;
-        --bg: #f4f8fa;
+        --bg: #f6f4ee;
         --card: rgba(255, 255, 255, 0.78);
         --line: rgba(15, 23, 42, 0.08);
-        --grad: linear-gradient(120deg, #14b8a6 0%, #0ea5e9 55%, #6366f1 100%);
+        --grad: linear-gradient(120deg, #5f8d7a 0%, #8aa48f 55%, #c08457 100%);
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --primary: #2dd4bf;
-          --text: #e2e8f0;
-          --muted: #94a3b8;
-          --bg: #0b1220;
-          --card: rgba(17, 25, 40, 0.78);
-          --line: rgba(148, 163, 184, 0.14);
-        }
+      /* same rule as the home page: dark from 7 pm to 7 am, or on dark-mode devices */
+      :root.dark {
+        --primary: #86ad9a;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --bg: #111613;
+        --card: rgba(26, 33, 29, 0.78);
+        --line: rgba(148, 163, 184, 0.14);
       }
       * { box-sizing: border-box; }
       html, body { height: 100%; }
@@ -38,8 +43,8 @@
         font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         color: var(--text);
         background:
-          radial-gradient(900px 500px at 10% -10%, rgba(20, 184, 166, 0.12), transparent 60%),
-          radial-gradient(700px 400px at 100% 10%, rgba(14, 165, 233, 0.1), transparent 60%),
+          radial-gradient(900px 500px at 10% -10%, rgba(95, 141, 122, 0.12), transparent 60%),
+          radial-gradient(700px 400px at 100% 10%, rgba(138, 164, 143, 0.1), transparent 60%),
           var(--bg);
         overflow: hidden;
       }
