@@ -488,12 +488,10 @@
   cv.addEventListener("pointerup", (e) => {
     if (e.pointerType !== "mouse") pointer.active = false;
   });
-  cv.addEventListener("click", (e) => {
-    const p = local(e);
-    if (!inLens(p)) return;
+  // lay down a conditioning film at p; a few swimmers arrive with it
+  const condition = (p) => {
     films.push({ x: p.x, y: p.y, life: 1, grow: 0 });
     if (films.length > 4) films.shift();
-    // a few swimmers arrive with the film, from inside the rim
     for (let i = 0; i < 3 && cells.length < MAX; i++) {
       const t = rand(0, TAU), dist = Math.min(110, R - 30 - Math.hypot(p.x - R, p.y - R) * 0.2);
       let x = p.x + Math.cos(t) * dist, y = p.y + Math.sin(t) * dist;
@@ -504,9 +502,41 @@
       cells.push(c);
     }
     if (tip) tip.classList.add("is-done");
+  };
+  cv.addEventListener("click", (e) => {
+    const p = local(e);
+    if (inLens(p)) condition(p);
   });
+  // keyboard (and screen reader) route: the hint is a real button that
+  // conditions a patch near the centre, then reports the attached count
+  const live = document.getElementById("lensLive");
+  let liveTimer = 0;
+  if (tip) {
+    let holdTimer = 0;
+    tip.addEventListener("click", () => {
+      const t = rand(0, TAU), r = rand(0, 80);
+      const p = { x: R + Math.cos(t) * r, y: R + Math.sin(t) * r };
+      condition(p);
+      // without a mouse there is no cursor to act as the surface, so hold
+      // a virtual one on the conditioned patch for a few seconds
+      Object.assign(pointer, p, { active: true });
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => (pointer.active = false), 7000);
+      if (live) {
+        live.textContent = "Surface conditioned. Cells are swimming in.";
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(() => {
+          const n = cells.filter((c) => c.stuck > 0.85).length;
+          live.textContent = n
+            ? n + (n === 1 ? " cell has" : " cells have") + " attached and are glowing green."
+            : "Cells are gathering at the surface but have not attached yet.";
+        }, 7000);
+      }
+    });
+  }
   if (tip && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-    tip.textContent = "Tap the lens to condition the surface";
+    const tt = tip.querySelector(".hq-tip-text");
+    if (tt) tt.textContent = "Tap the lens to condition the surface";
   }
 
   for (let i = 0; i < TARGET; i++) cells.push(makeCell());
