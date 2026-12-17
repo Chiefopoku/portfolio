@@ -3127,3 +3127,19 @@ button.hq-tip.is-done:hover { opacity: 1; transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) {
   .sk-t { transition: none; }
 }
+
+/* Technical Competencies: assay development lead tile with a 96-well plate */
+.sk-plate .sk-pl { fill: var(--sk-card); stroke: var(--sk-axis); stroke-width: 1.5; }
+.sk-plate .sk-wo { fill: none; stroke: var(--sk-axis); stroke-width: 0.8; }
+.sk-plate .sk-pt { font-size: 5.5px; fill: var(--sk-muted); }
+.sk-plate .sk-pk { font-size: 6.5px; fill: var(--sk-muted); }
+.sk-lead .sk-viz.sk-plate { height: auto; width: 100%; margin-top: 6px; }
+.sk-steps { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 0; padding: 0; }
+.sk-steps li { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text); border: 1px solid var(--sk-line); border-radius: 99px; padding: 4px 10px 4px 4px; background: var(--sk-chip); }
+.sk-steps b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #4a7765; color: #fff; font-size: 0.68rem; }
+.sk-bento.sk-ready .sk-plate .sk-well { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.sk-bento.sk-ready .sk-steps li { opacity: 0; }
+.sk-go .sk-plate .sk-well { animation: skPop 0.35s calc(0.2s + var(--d) * 0.09s) cubic-bezier(0.3, 1.5, 0.5, 1) forwards; }
+.sk-go .sk-steps li { animation: skFade 0.4s calc(1.3s + var(--i, 0) * 0.15s) forwards; }
+@keyframes skPop { to { transform: scale(1); } }
+@media (max-width: 1024px) { .sk-lead .sk-viz.sk-plate { max-width: 520px; margin-left: auto; margin-right: auto; } }
