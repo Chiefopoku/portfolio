@@ -2894,3 +2894,26 @@ button.hq-tip:focus-visible {
 }
 [data-theme="dark"] button.hq-tip:focus-visible { outline-color: #b9d3c5; }
 button.hq-tip.is-done:hover { opacity: 1; transition-delay: 0s; }
+
+/* Phones and tablets: the attached-cells counter sits on its own line
+   under the lens (it overlapped the rim on narrow screens), with the
+   figure caption below it. */
+@media (max-width: 1024px) {
+  .hq-lens { margin-bottom: 4.2rem; }
+  .hq-count {
+    left: 0;
+    right: 0;
+    bottom: -2.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.4rem;
+    text-align: center;
+  }
+  .hq-count b { display: inline; font-size: 1.1rem; }
+  .hq-lens figcaption { bottom: -4.1rem; }
+}
+@media (max-width: 600px) {
+  .hq-count { left: 0; bottom: -2.2rem; }
+  .hq-lens figcaption { bottom: -3.9rem; }
+}
