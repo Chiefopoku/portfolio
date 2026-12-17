@@ -2681,3 +2681,46 @@ header.glass:not(.header-scrolled):not(.nav-open) .brand p { display: none; }
   .hq-wrap { grid-template-columns: minmax(0, 1fr) 460px; }
   .hq-lens { width: 460px; }
 }
+
+/* =========================================================
+   Scrolled header that blends with the page: a frosted bar in
+   the page's own colour (cream by day, green-charcoal at night)
+   instead of a dark slab, with a hairline instead of a shadow.
+   ========================================================= */
+header.glass.header-scrolled {
+  background: rgba(246, 244, 238, 0.8) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid rgba(18, 23, 20, 0.08) !important;
+  box-shadow: 0 10px 24px -22px rgba(18, 23, 20, 0.5) !important;
+}
+header.glass.header-scrolled nav {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html:not([data-theme="dark"]) header.header-scrolled .brand h1 {
+  background: linear-gradient(120deg, #3f6b5a 0%, #5f8d7a 55%, #a86a3c 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html:not([data-theme="dark"]) header.header-scrolled .brand p { color: #4a5750 !important; }
+html:not([data-theme="dark"]) header.header-scrolled .nav-link:not(.nav-cta):not(.active) { color: #1c2420 !important; }
+html:not([data-theme="dark"]) header.header-scrolled .nav-link:not(.nav-cta):not(.active):hover,
+html:not([data-theme="dark"]) header.header-scrolled .nav-link.active:not(.nav-cta) {
+  color: #2f5546 !important;
+  background: rgba(95, 141, 122, 0.12) !important;
+}
+html:not([data-theme="dark"]) header.header-scrolled .nav-toggle {
+  background: rgba(18, 23, 20, 0.05);
+  border-color: rgba(18, 23, 20, 0.1);
+}
+html:not([data-theme="dark"]) header.header-scrolled .nav-toggle span { background: #1c2420; }
+
+[data-theme="dark"] header.glass.header-scrolled {
+  background: rgba(17, 22, 19, 0.78) !important;
+  border-bottom: 1px solid rgba(238, 242, 238, 0.08) !important;
+  box-shadow: 0 10px 24px -22px #000 !important;
+}
