@@ -78,7 +78,7 @@ git clone https://github.com/Chiefopoku/portfolio.git
 
 ## Contact
 
-- Email: kwabenaopokujnr@gmail.com
+- Email: eopokuadjei1@gmail.com
 - LinkedIn: https://www.linkedin.com/in/emmanuelopokuadjei/
 - ORCID: https://orcid.org/0009-0008-2895-8719
 
