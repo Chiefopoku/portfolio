@@ -3268,7 +3268,6 @@ header.glass .brand h1 { background: none !important; }
 [data-theme="dark"] .nn-n { background: #1d3027; }
 .nn-n h3, .nn-n h4 { color: #f3f5f1; }
 .nn-n p { color: #c9d8cf; }
-.nn-n > p { margin: -0.7rem 0 1.4rem; }
 
 .ea-h { display: grid; grid-template-columns: 6fr 5fr; gap: 3.5rem; align-items: start; }
 .ea-h figure { margin: 0; }
@@ -3301,3 +3300,34 @@ header.glass .brand h1 { background: none !important; }
   .ea-k { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .ea-p li { transition: none; } }
+.nx-s .nn-lab { margin: 0 0 1.4rem; }
+
+/* ---- Contact and footer as one closing panel ---- */
+main { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+main > section.cl { position: relative; isolation: isolate; padding-top: 4.5rem !important; padding-bottom: 3.2rem !important; margin-bottom: 0 !important; }
+.cl::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #1b2a23; }
+#contact.cl h2 { color: #a7c4b5 !important; font-size: 1.05rem !important; margin-bottom: 1rem !important; }
+#contact.cl h2::after { display: none !important; }
+#contact.cl .cl-big { margin: 0 0 1.2rem; max-width: 18ch; color: #f3f5f1; font-family: Georgia, serif; font-size: clamp(2.1rem, 5vw, 3.9rem); line-height: 1.1; letter-spacing: -0.02em; }
+#contact.cl .cl-p { margin: 0 0 1.6rem; max-width: 60ch; color: #c9d8cf; line-height: 1.65; }
+#contact.cl .contact-status { color: #c9d8cf; }
+.cl .copy-email-btn { color: #dfe9e3 !important; border-color: #7fa593 !important; background: transparent !important; }
+.cl-l { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin-top: 2.4rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.cl-l a { padding: 0.3rem 0; color: #eef2ee; font-weight: 500; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 0.3em; }
+.cl-l a:hover { text-decoration-color: currentColor; }
+.cl-l span { margin-left: auto; padding: 0.3rem 0; color: #a3b3ab; }
+.cl a:focus-visible, .cl button:focus-visible { outline: 2px solid #a7c4b5; outline-offset: 3px; }
+footer.site-footer { margin-top: -2px !important; background: #1b2a23 !important; border: 0 !important; }
+.site-footer::before { display: none !important; }
+.ft { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; max-width: 1180px; margin: 0 auto; padding: 0.4rem 2rem 2rem; }
+.ft-nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-right: auto; }
+.site-footer .ft-nav a { padding: 0.5rem 0; color: #cfdad3 !important; font-size: 0.92rem; font-weight: 500; text-decoration: none; }
+.site-footer .ft-nav a:hover { color: #fff !important; text-decoration: underline; text-underline-offset: 0.3em; }
+.ft p { color: #a3b3ab; font-size: 0.88rem; }
+@media (max-width: 768px) {
+  .cl-l span { margin-left: 0; width: 100%; }
+  .ft { flex-direction: column; align-items: flex-start; padding: 0.4rem 1.5rem 1.8rem; }
+}
+/* the panel is 100vw wide, which includes the scrollbar on Windows */
+body { overflow-x: clip; }
+main > section.cl { margin-top: 3rem !important; }
