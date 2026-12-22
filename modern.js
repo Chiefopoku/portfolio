@@ -180,7 +180,8 @@ window.siteOdometer = (el, value) => {
     kind = kind || pick(KINDS);
     z = z || pick([0.7, 0.85, 1, 1, 1]);
     if (x == null) {
-      x = rand(0, W);
+      // desktop: about 60% of cells start on the right, where there is no text
+      x = W > 1024 && Math.random() < 0.6 ? rand(W * 0.55, W) : rand(0, W);
       y = rand(0, H);
     }
     const c = {
@@ -276,6 +277,8 @@ window.siteOdometer = (el, value) => {
     }
     c.x += c.vx * f;
     c.y += c.vy * f;
+    // desktop: a faint drift toward the right-hand space keeps it populated
+    if (W > 1024 && hold < 0.3) c.vx += ((W * 0.75 - c.x) / W) * 0.0016 * f;
     c.phase += (c.kind === "spiro" ? 0.45 : 0.28) * (1 - hold) * f;
 
     // free field: cells drift off one edge and come back on the other
@@ -916,18 +919,19 @@ window.siteOdometer = (el, value) => {
   const pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   el.style.minWidth = el.getBoundingClientRect().width + "px";
   let f = 0;
-  const total = target.length * 2 + 6;
+  const total = 16; // 16 frames x 40 ms + 100 ms delay = 740 ms
   const tick = () => {
+    const done = (f / total) * target.length;
     el.textContent = [...target]
-      .map((c, i) => (/[^A-Za-z]/.test(c) || i < (f - 6) / 2 ? c : pool[(Math.random() * pool.length) | 0]))
+      .map((c, i) => (/[^A-Za-z]/.test(c) || i < done ? c : pool[(Math.random() * pool.length) | 0]))
       .join("");
-    if (++f <= total) setTimeout(tick, 38);
+    if (++f <= total) setTimeout(tick, 40);
     else {
       el.textContent = target;
       el.style.minWidth = "";
     }
   };
-  setTimeout(tick, 250);
+  setTimeout(tick, 100);
 })();
 
 // ---------- Odometer: hero figures roll up when they come into view ----------

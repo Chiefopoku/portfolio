@@ -3169,3 +3169,8 @@ button.hq-tip.is-done:hover { opacity: 1; transition-delay: 0s; }
 .hq-meta { position: relative; }
 .hq-meta::before { content: ""; position: absolute; inset: -6px -14px -10px; z-index: -1; border-radius: 14px; pointer-events: none;
   background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+/* hero portrait a little larger */
+.hq-lab img { width: 62px; height: 62px; }
+.hq-lab { gap: 0.95rem; }
+@media (max-width: 600px) { .hq-lab img { width: 52px; height: 52px; } }
