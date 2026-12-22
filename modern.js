@@ -1196,8 +1196,8 @@ window.siteOdometer = (el, value) => {
   const LISTS = [
     { list: "ol.xp", keep: 4, more: "Show earlier experience", less: "Hide earlier experience", filters: ".xp-filters .chip" },
     { list: ".sk-bento", keep: 5, more: "Show all skills", less: "Show fewer skills" },
-    { list: ".honors-list", keep: 2, more: "Show certifications", less: "Hide certifications" },
-    { list: "#projects .project-grid", keep: 3, more: "Show more projects", less: "Show fewer projects" },
+    { list: ".ea-hl", keep: 2, more: "Show certifications", less: "Hide certifications" },
+    { list: ".ea-p", keep: 3, more: "Show more projects", less: "Show fewer projects" },
   ];
   LISTS.forEach((cfg, n) => {
     const list = document.querySelector(cfg.list);

@@ -13,8 +13,7 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 | Section | Content |
 | --- | --- |
 | About | Background, from clinical nursing to laboratory research |
-| Interests | Research interests: microbial adhesion, AMR, water, environment |
-| Research | Current projects in brief |
+| Research: Now and Next | Current projects, and the questions he wants to work on next |
 | Technical Competencies | Instrumentation, laboratory, data and clinical skills |
 | Publications | Papers, with links to Google Scholar, ResearchGate and ORCID |
 | Honors & Talks | Invited talks and awards |

@@ -211,9 +211,12 @@ if (parallaxCards.length && !prefersReducedMotion) {
 // Header Scroll Effects & Scroll Spy (position based)
 // ==========================
 const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
-const spySections = navLinks
-  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
-  .filter((x) => x.section);
+// every section is tracked, including the ones without a menu link, so a link
+// is only highlighted while its own section is on screen
+const spySections = Array.from(document.querySelectorAll("main > section[id]")).map((section) => ({
+  section,
+  link: navLinks.find((l) => l.getAttribute("href") === `#${section.id}`),
+}));
 
 function updateActiveNav() {
   const header = document.querySelector("header");
@@ -227,7 +230,7 @@ function updateActiveNav() {
     current = spySections[spySections.length - 1];
   }
   navLinks.forEach((l) => l.classList.remove("active"));
-  if (current && !current.link.classList.contains("nav-cta")) current.link.classList.add("active");
+  if (current && current.link && !current.link.classList.contains("nav-cta")) current.link.classList.add("active");
 }
 
 window.addEventListener("scroll", () => {
