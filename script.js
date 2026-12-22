@@ -261,6 +261,7 @@ backToTop.innerHTML = `
   </svg>`;
 document.body.appendChild(backToTop);
 
+let bttLast = window.scrollY;
 const bttRing = backToTop.querySelector(".btt-progress");
 const BTT_LEN = 2 * Math.PI * 23;
 bttRing.style.strokeDasharray = BTT_LEN;
@@ -270,7 +271,11 @@ const updateBackToTop = () => {
   const max = doc.scrollHeight - doc.clientHeight;
   const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
   bttRing.style.strokeDashoffset = BTT_LEN * (1 - p);
-  backToTop.classList.toggle("is-visible", window.scrollY > 600);
+  // phones: only while scrolling up, so it never sits over what is being read
+  const y = window.scrollY;
+  if (window.innerWidth > 600) backToTop.classList.toggle("is-visible", y > 600);
+  else if (Math.abs(y - bttLast) > 6) backToTop.classList.toggle("is-visible", y > 600 && y < bttLast);
+  bttLast = y;
 };
 window.addEventListener("scroll", updateBackToTop, { passive: true });
 window.addEventListener("resize", updateBackToTop);

@@ -13,14 +13,13 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 | Section | Content |
 | --- | --- |
 | About | Background, from clinical nursing to laboratory research |
-| News | Recent milestones |
 | Interests | Research interests: microbial adhesion, AMR, water, environment |
 | Research | Current projects in brief |
 | Technical Competencies | Instrumentation, laboratory, data and clinical skills |
 | Publications | Papers, with links to Google Scholar, ResearchGate and ORCID |
 | Honors & Talks | Invited talks and awards |
 | Experience | Interactive timeline, filterable by research, clinical and education |
-| Gallery | Lab and conference photos with a lightbox |
+| Gallery | Five lab, clinical and milestone photos with a lightbox |
 | CV & Résumé | Academic CV and a two-page industry résumé (PDF) |
 | Contact | Email, LinkedIn, ORCID, Google Scholar, ResearchGate, GitHub |
 
@@ -31,7 +30,7 @@ His research is on microbial adhesion to surfaces, and his wider interests are a
 - **Cards:** tilt and spotlight effects.
 - **Navigation:** a scroll progress bar and smooth navigation that highlights the active section.
 - **Experience timeline:** an animated rail that fills as you scroll.
-- **Gallery:** category filters, a keyboard-navigable lightbox, and swipe on mobile.
+- **Gallery:** a keyboard-navigable lightbox, and a swipeable depth carousel on phones.
 - **Layout:** responsive, and it respects the "reduce motion" accessibility setting.
 - **Search and sharing:** a social preview card, structured data (JSON-LD), a sitemap and a favicon.
 

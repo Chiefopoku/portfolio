@@ -1188,3 +1188,43 @@ window.siteOdometer = (el, value) => {
   }).observe(cv);
   requestAnimationFrame(frame);
 })();
+
+// ---------- Collapsible lists on phones (Dec 2026) ----------
+// Long lists show their first items with a button to open and close the rest.
+// The CSS only hides items at phone width; larger screens show everything.
+(() => {
+  const LISTS = [
+    { list: "ol.xp", keep: 4, more: "Show earlier experience", less: "Hide earlier experience", filters: ".xp-filters .chip" },
+    { list: ".sk-bento", keep: 5, more: "Show all skills", less: "Show fewer skills" },
+    { list: ".honors-list", keep: 2, more: "Show certifications", less: "Hide certifications" },
+    { list: "#projects .project-grid", keep: 3, more: "Show more projects", less: "Show fewer projects" },
+  ];
+  LISTS.forEach((cfg, n) => {
+    const list = document.querySelector(cfg.list);
+    if (!list || list.children.length <= cfg.keep) return;
+    const items = Array.from(list.children);
+    items.slice(cfg.keep).forEach((el) => el.classList.add("is-extra"));
+    if (!list.id) list.id = `list-${n + 1}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "list-toggle";
+    btn.setAttribute("aria-controls", list.id);
+    btn.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const set = (open) => {
+      list.classList.toggle("is-collapsed", !open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.firstChild.textContent = open ? cfg.less : cfg.more;
+    };
+    set(false);
+    list.after(btn);
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      const before = btn.getBoundingClientRect().top;
+      set(!open);
+      // closing removes content above the button: keep it where it was tapped
+      if (open) window.scrollBy({ top: btn.getBoundingClientRect().top - before, behavior: "instant" });
+    });
+    // filtering searches every item, so it opens the list
+    if (cfg.filters) document.querySelectorAll(cfg.filters).forEach((c) => c.addEventListener("click", () => set(true)));
+  });
+})();

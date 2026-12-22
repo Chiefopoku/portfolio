@@ -9,8 +9,8 @@
   --primary: #3f6b5a;
   --accent: #8aa48f;
   --bg: #f6f4ee;
-  --text: #0f172a;
-  --muted: #475569;
+  --text: #16201b;
+  --muted: #46544d;
   --card: rgba(255, 255, 255, 0.72);
   --card-border: rgba(15, 23, 42, 0.08);
   --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
@@ -22,8 +22,8 @@
   --primary: #86ad9a;
   --accent: #b5c9b8;
   --bg: #111613;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
+  --text: #e6ece8;
+  --muted: #a3b3ab;
   --card: rgba(26, 33, 29, 0.72);
   --card-border: rgba(148, 163, 184, 0.14);
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
@@ -96,7 +96,7 @@ header nav {
   background: rgba(17, 22, 19, 0.82) !important;
 }
 .header-scrolled .brand p {
-  color: #cbd5e1 !important;
+  color: #cdd8d2 !important;
 }
 
 /* ---------- Hero ---------- */
@@ -700,7 +700,7 @@ main > section,
 }
 .lightbox figcaption {
   margin-top: 0.8rem;
-  color: #e2e8f0;
+  color: #e6ece8;
   font-size: 0.95rem;
 }
 .lightbox button {
@@ -1427,7 +1427,7 @@ footer.site-footer {
   margin-top: 4rem;
   padding: 0;
   text-align: left;
-  color: #cbd5e1;
+  color: #cdd8d2;
   background: linear-gradient(170deg, #121714 0%, #19201c 60%, #141a17 100%) !important;
   border-top: 0;
   box-shadow: none;
@@ -1475,7 +1475,7 @@ footer.site-footer {
   max-width: 36ch;
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #94a3b8;
+  color: #a3b3ab;
 }
 .footer-status {
   display: inline-flex;
@@ -1508,7 +1508,7 @@ footer.site-footer {
   gap: 0.55rem;
 }
 .footer-col a {
-  color: #cbd5e1 !important;
+  color: #cdd8d2 !important;
   text-decoration: none;
   font-size: 0.92rem;
   transition: color 0.2s ease, transform 0.2s ease;
@@ -1540,7 +1540,7 @@ footer.site-footer {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  color: #e2e8f0 !important;
+  color: #e6ece8 !important;
   background: transparent;
   border: 1px solid rgba(148, 163, 184, 0.35);
   text-decoration: none;
@@ -1555,7 +1555,7 @@ footer.site-footer {
   gap: 0.5rem;
   margin-top: 0.4rem !important;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #a3b3ab;
 }
 .footer-place i { color: #a7c4b5; }
 .footer-bottom {
@@ -1572,7 +1572,7 @@ footer.site-footer {
   font-size: 0.82rem;
   color: #64748b;
 }
-.footer-bottom p { color: #94a3b8; }
+.footer-bottom p { color: #a3b3ab; }
 .footer-built { color: #64748b !important; }
 .footer-top {
   color: #a7c4b5 !important;
@@ -2149,7 +2149,7 @@ footer.site-footer {
   border-color: rgba(255, 255, 255, 0.12) !important;
 }
 .header-scrolled #themeToggle {
-  color: #e2e8f0;
+  color: #e6ece8;
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.16);
 }
@@ -2301,12 +2301,12 @@ footer.site-footer {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
 }
-[data-theme="dark"] header .brand p { color: #94a3b8; }
+[data-theme="dark"] header .brand p { color: #a3b3ab; }
 /* Same cause for the menu: styles.css set scrolled links to var(--bg),
    which is navy in dark mode. Use a fixed light colour on the dark bar. */
-.header-scrolled .nav-link:not(.nav-cta):not(.active) { color: #e2e8f0 !important; }
+.header-scrolled .nav-link:not(.nav-cta):not(.active) { color: #e6ece8 !important; }
 .header-scrolled .nav-link:not(.nav-cta):not(.active):hover { color: #a7c4b5 !important; }
-.header-scrolled .brand p { color: #94a3b8 !important; }
+.header-scrolled .brand p { color: #a3b3ab !important; }
 
 /* =========================================================
    FIXES (Dec 2026 review)
@@ -3174,3 +3174,49 @@ button.hq-tip.is-done:hover { opacity: 1; transition-delay: 0s; }
 .hq-lab img { width: 62px; height: 62px; }
 .hq-lab { gap: 0.95rem; }
 @media (max-width: 600px) { .hq-lab img { width: 52px; height: 52px; } }
+
+/* =========================================================
+   Edit pass (Dec 2026): shorter, calmer, easier to scan
+   ========================================================= */
+/* cells fade out before the hero ends; no box edge behind the facts */
+.hq-field { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.hq-meta::before { inset: 4px 0 0; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0;
+  box-shadow: 0 0 22px 16px color-mix(in srgb, var(--bg) 78%, transparent); }
+.hq-pub b { font-family: inherit; font-weight: 600; font-size: 1em; }
+/* publications: title, venue, authors */
+.pub-t, .pub-v, .pub-a { display: block; }
+.pub-list p .pub-t { font-size: 1.02rem; font-weight: 600; line-height: 1.4; color: var(--text); }
+.pub-v { margin-top: 0.3rem; font-size: 0.92rem; color: var(--text); }
+.pub-a { margin-top: 0.3rem; font-size: 0.86rem; color: var(--muted); }
+/* no label under 12px */
+.research-tag, .sk-k, .xp-type, .gallery-tag, .project-stack li, .project-url, .footer-heading, button.hq-tip, .hq-count { font-size: 0.75rem !important; }
+.sk-axt { font-size: 10px; }
+.sk-dls .sk-zt { font-size: 11px; }
+.sk-code { font-size: 12px; }
+/* one row of five photos on laptops */
+@media (min-width: 1025px) {
+  .gallery-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .hq-tip { white-space: nowrap; }
+}
+.list-toggle { display: none; }
+@media (max-width: 600px) {
+  .hq-cta-top { flex-wrap: nowrap; }
+  .hq-cta-top .btn { flex: 1 1 0; padding-left: 0.6rem; padding-right: 0.6rem; font-size: 0.92rem; white-space: nowrap; }
+  /* skills: text beside a small drawing */
+  .sk-bento { gap: 10px; }
+  .sk-t:not(.sk-lead):not(.sk-also) { display: grid; grid-template-columns: minmax(0, 1fr) 96px; align-items: center; gap: 12px; padding: 14px 16px; }
+  .sk-t:not(.sk-lead) .sk-viz { width: 96px; height: 72px; margin: 0; }
+  .sk-t:not(.sk-lead) .sk-dishcv { height: 88px; }
+  .sk-t:not(.sk-lead) .sk-axt, .sk-t:not(.sk-lead) .sk-zt { display: none; }
+  .sk-t:has(.sk-code) { grid-template-columns: 1fr !important; }
+  .sk-code { display: none; }
+  .xp-tags { display: none; }
+  /* long lists open and close */
+  .is-collapsed > .is-extra { display: none !important; }
+  .list-toggle { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 48px; margin-top: 1rem;
+    padding: 0.7rem 1rem; border-radius: 999px; border: 1.5px solid var(--card-border); background: transparent; color: var(--text);
+    font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .list-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s ease; }
+  .list-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
+@media (max-width: 600px) { section .visuals-intro { text-align: left; margin-left: 0; } }
